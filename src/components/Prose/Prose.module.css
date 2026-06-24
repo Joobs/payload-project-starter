@@ -1,0 +1,2107 @@
+/**
+ * Based on Tailwind Prose 
+ * https://github.com/tailwindlabs/tailwindcss-typography 
+ */
+
+/* stylelint-disable no-duplicate-selectors -- modifiers grouped at top for readability */
+.prose {
+  &[data-width='full'] {
+    --prose-max-width: 100%;
+  }
+
+  &[data-width='optimal'] {
+    --prose-max-width: 65ch;
+  }
+}
+
+.prose[data-theme='light'] {
+  --prose-color-body: #374151;
+  --prose-color-headings: #111827;
+  --prose-lead-color: #4b5563;
+  --prose-color-counter: #6b7280;
+  --prose-color-bullets: #d1d5db;
+  --prose-link-color: #111827;
+  --prose-bold-color: #111827;
+  --prose-figcaption-color: #6b7280;
+  --prose-hr-color: #e5e7eb;
+  --prose-kbd-color: #111827;
+  --prose-kbd-shadows: 17 24 39;
+  --prose-code-color: #111827;
+  --prose-blockquote-quote-color: #111827;
+  --prose-blockquote-border-color: #e5e7eb;
+  --prose-color-pre-code: #e5e7eb;
+  --prose-pre-bg-color: #1f2937;
+  --prose-color-th-border-color: #d1d5db;
+  --prose-color-td-border-color: #e5e7eb;
+}
+
+.prose[data-theme='dark'] {
+  --prose-color-body: #d1d5db;
+  --prose-color-headings: #fff;
+  --prose-lead-color: #9ca3af;
+  --prose-color-counter: #9ca3af;
+  --prose-color-bullets: #4b5563;
+  --prose-link-color: #fff;
+  --prose-bold-color: #fff;
+  --prose-figcaption-color: #9ca3af;
+  --prose-hr-color: #374151;
+  --prose-kbd-color: #fff;
+  --prose-kbd-shadows: 255 255 255;
+  --prose-code-color: #fff;
+  --prose-blockquote-quote-color: #f3f4f6;
+  --prose-blockquote-border-color: #374151;
+  --prose-color-pre-code: #d1d5db;
+  --prose-pre-bg-color: rgb(0 0 0 / 50%);
+  --prose-color-th-border-color: #4b5563;
+  --prose-color-td-border-color: #374151;
+}
+
+.prose {
+  /* 14px font size */
+  @container style(--prose-size: sm) {
+    --prose-font-size: 0.875rem; /* rem(14) */
+    --prose-line-height: 1.7142857143; /*round(24 / 14) */
+
+    /* `p` */
+    --prose-p-margin-top: 1.1428571429em; /* em(16, 14) */
+    --prose-p-margin-bottom: 1.1428571429em; /* em(16, 14) */
+
+    /* `[class~="lead"]` */
+    --prose-lead-font-size: 1.2857142857em; /* em(18, 14) */
+    --prose-lead-line-height: 1.5555555556; /* round(28 / 18) */
+    --prose-lead-margin-top: 0.8888888889em; /* em(16, 18) */
+    --prose-lead-margin-bottom: 0.8888888889em; /* em(16, 18) */
+
+    /* `blockquote` */
+    --prose-blockquote-margin-top: 1.3333333333em; /* em(24, 18) */
+    --prose-blockquote-margin-bottom: 1.3333333333em; /* em(24, 18) */
+    --prose-blockquote-padding-inline-start: 1.1111111111em; /* em(20, 18) */
+
+    /* `h1` */
+    --prose-h1-font-size: 2.1428571429em; /* em(30, 14) */
+    --prose-h1-margin-top: 0;
+    --prose-h1-margin-bottom: 0.8em; /* em(24, 30) */
+    --prose-h1-line-height: 1.2; /* round(36 / 30) */
+
+    /* `h2` */
+    --prose-h2-fontSize: 1.4285714286em; /* em(20, 14) */
+    --prose-h2-marginTop: 1.6em; /* em(32, 20) */
+    --prose-h2-marginBottom: 0.8em; /* em(16, 20) */
+    --prose-h2-lineHeight: 1.4; /* round(28 / 20) */
+
+    /* `h3` */
+    --prose-h3-font-size: 1.2857142857em; /* em(18, 14) */
+    --prose-h3-margin-top: 1.5555555556em; /* em(28, 18) */
+    --prose-h3-margin-bottom: 0.4444444444em; /* em(8, 18) */
+    --prose-h3-line-height: 1.5555555556; /* round(28 / 18) */
+
+    /* `h4` */
+    --prose-h4-margin-top: 1.4285714286em; /* em(20, 14) */
+    --prose-h4-margin-bottom: 0.5714285714em; /* em(8, 14) */
+    --prose-h4-line-height: 1.4285714286; /* round(20 / 14) */
+
+    /* `img` */
+    --prose-img-margin-top: 1.7142857143em; /* em(24, 14) */
+    --prose-img-margin-bottom: 1.7142857143em; /* em(24, 14) */
+
+    /* `picture` */
+    --prose-picture-margin-top: 1.7142857143em; /* em(24, 14) */
+    --prose-picture-margin-bottom: 1.7142857143em; /* em(24, 14) */
+
+    /* `picture > img` */
+    /* marginTop: 0; */
+    /* marginBottom: 0; */
+
+    /* `video` */
+    --prose-video-margin-top: 1.7142857143em; /* em(24, 14) */
+    --prose-video-margin-bottom: 1.7142857143em; /* em(24, 14) */
+
+    /* `kbd` */
+    --prose-kbd-font-size: 0.8571428571em; /* em(12, 14) */
+    --prose-kbd-border-radius: 0.3125rem; /* rem(5) */
+    --prose-kbd-padding-top: 0.1428571429em; /* em(2, 14) */
+    --prose-kbd-padding-inline-end: 0.3571428571em; /* em(5, 14) */
+    --prose-kbd-padding-bottom: 0.1428571429em; /* em(2, 14) */
+    --prose-kbd-padding-inline-start: 0.3571428571em; /* em(5, 14) */
+
+    /* `code` */
+    --prose-code-font-size: 0.8571428571em; /* em(12, 14) */
+
+    /* `h2 code` */
+    --prose-h2-code-font-size: 0.9em; /* em(18, 20) */
+
+    /* `h3 code` */
+    --prose-h3-code-font-size: 0.8888888889em; /* em(16, 18) */
+
+    /* `pre` */
+    --prose-pre-font-size: 0.8571428571em; /* em(12, 14) */
+    --prose-pre-line-height: 1.6666666667; /* round(20 / 12) */
+    --prose-pre-margin-top: 1.6666666667em; /* em(20, 12) */
+    --prose-pre-margin-bottom: 1.6666666667em; /* em(20, 12) */
+    --prose-pre-border-radius: 0.25rem; /* rem(4) */
+    --prose-pre-padding-top: 0.6666666667em; /* em(8, 12) */
+    --prose-pre-padding-inline-end: 1em; /* em(12, 12) */
+    --prose-pre-padding-bottom: 0.6666666667em; /* em(8, 12) */
+    --prose-pre-padding-inline-start: 1em; /* em(12, 12) */
+
+    /* `ol` */
+    --prose-ol-margin-top: 1.1428571429em; /* em(16, 14) */
+    --prose-ol-margin-bottom: 1.1428571429em; /* em(16, 14) */
+    --prose-ol-padding-inline-start: 1.5714285714em; /* em(22, 14) */
+
+    /* `ul` */
+    --prose-ul-margin-top: 1.1428571429em; /* em(16, 14) */
+    --prose-ul-margin-bottom: 1.1428571429em; /* em(16, 14) */
+    --prose-ul-padding-inline-start: 1.5714285714em; /* em(22, 14) */
+
+    /* `li` */
+    --prose-li-margin-top: 0.2857142857em; /* em(4, 14) */
+    --prose-li-margin-bottom: 0.2857142857em; /* em(4, 14) */
+
+    /* `ol > li` */
+    --prose-ol-li-padding-inline-start: 0.4285714286em; /* em(6, 14) */
+
+    /* `ul > li` */
+    --prose-ul-li-padding-inline-start: 0.4285714286em; /* em(6, 14) */
+
+    /* `> ul > li p` */
+    --prose-ul-li-p-margin-top: 0.5714285714em; /* em(8, 14) */
+    --prose-ul-li-p-margin-bottom: 0.5714285714em; /* em(8, 14) */
+
+    /* `> ul > li > p:first-child` */
+    --prose-ul-li-p-first-child-margin-top: 1.1428571429em; /* em(16, 14) */
+
+    /* `> ul > li > p:last-child` */
+    --prose-ul-li-p-last-child-margin-bottom: 1.1428571429em; /* em(16, 14) */
+
+    /* `> ol > li > p:first-child` */
+    --prose-ol-li-p-first-child-margin-top: 1.1428571429em; /* em(16, 14) */
+
+    /* `> ol > li > p:last-child` */
+    --prose-ol-li-p-last-child-margin-bottom: 1.1428571429em; /* em(16, 14) */
+
+    /* `ul ul, ul ol, ol ul, ol ol` */
+    --prose-ul-ul-margin-top: 0.5714285714em; /* em(8, 14) */
+    --prose-ul-ul-margin-bottom: 0.5714285714em; /* em(8, 14) */
+
+    /* `dl` */
+    --prose-dl-margin-top: 1.1428571429em; /* em(16, 14) */
+    --prose-dl-margin-bottom: 1.1428571429em; /* em(16, 14) */
+
+    /* `dt` */
+    --prose-dt-margin-top: 1.1428571429em; /* em(16, 14) */
+
+    /* `dd` */
+    --prose-dd-margin-top: 0.2857142857em; /* em(4, 14) */
+    --prose-dd-padding-inline-start: 1.5714285714em; /* em(22, 14) */
+
+    /* `hr` */
+    --prose-hr-margin-top: 2.8571428571em; /* em(40, 14) */
+    --prose-hr-margin-bottom: 2.8571428571em; /* em(40, 14) */
+
+    /* `hr + *` */
+    /* marginTop: 0; */
+
+    /* `h2 + *` */
+    /* marginTop: 0; */
+
+    /* `h3 + *` */
+    /* marginTop: 0; */
+
+    /* `h4 + *` */
+    /* marginTop: 0; */
+
+    /* `table` */
+    --prose-table-font-size: 0.8571428571em; /* em(12, 14) */
+    --prose-table-line-height: 1.5; /* round(18 / 12) */
+
+    /* `thead th` */
+    --prose-thead-th-padding-inline-end: 1em; /* em(12, 12) */
+    --prose-thead-th-padding-bottom: 0.6666666667em; /* em(8, 12) */
+    --prose-thead-th-padding-inline-start: 1em; /* em(12, 12) */
+
+    /* `thead th:first-child` */
+    --prose-thead-th-first-child-padding-inline-start: 0;
+
+    /* `thead th:last-child` */
+    --prose-thead-th-last-child-padding-inline-end: 0;
+
+    /* `tbody td, tfoot td` */
+    --prose-td-padding-top: 0.6666666667em; /* em(8, 12) */
+    --prose-td-padding-inline-end: 1em; /* em(12, 12) */
+    --prose-td-padding-bottom: 0.6666666667em; /* em(8, 12) */
+    --prose-td-padding-inline-start: 1em; /* em(12, 12) */
+
+    /* `tbody td:first-child, tfoot td:first-child` */
+    --prose-td-first-child-padding-inline-start: 0;
+
+    /* `tbody td:last-child, tfoot td:last-child` */
+    --prose-td-last-child-padding-inline-end: 0;
+
+    /* `figure` */
+    --prose-figure-margin-top: 1.7142857143em; /* em(24, 14) */
+    --prose-figure-margin-bottom: 1.7142857143em; /* em(24, 14) */
+
+    /* `figure > *` */
+    /* marginTop: 0; */
+    /* marginBottom: 0; */
+
+    /* `figcaption` */
+    --prose-figcaption-font-size: 0.8571428571em; /* em(12, 14) */
+    --prose-figcaption-line-height: 1.3333333333; /* round(16 / 12) */
+    --prose-figcaption-margin-top: 0.6666666667em; /* em(8, 12) */
+  }
+
+  /* 16px font size */
+  @container style(--prose-size: base) {
+    --prose-font-size: 1rem; /* rem(16) */
+    --prose-line-height: 1.75; /* round(28 / 16) */
+    /* `p` */
+    --prose-p-margin-top: 1.25em; /* em(20, 16) */
+    --prose-p-margin-bottom: 1.25em; /* em(20, 16) */
+
+    /* `[class~="lead"]` */
+    --prose-lead-font-size: 1.25em; /* em(20, 16) */
+    --prose-lead-line-height: 1.6; /* round(32 / 20) */
+    --prose-lead-margin-top: 1.2em; /* em(24, 20) */
+    --prose-lead-margin-bottom: 1.2em; /* em(24, 20) */
+
+    /* `blockquote` */
+    --prose-blockquote-margin-top: 1.6em; /* em(32, 20) */
+    --prose-blockquote-margin-bottom: 1.6em; /* em(32, 20) */
+    --prose-blockquote-padding-inline-start: 1em; /* em(20, 20) */
+
+    /* `h1` */
+    --prose-h1-font-size: 2.25em; /* em(36, 16) */
+    --prose-h1-margin-top: 0;
+    --prose-h1-margin-bottom: 0.8888888889em; /* em(32, 36) */
+    --prose-h1-line-height: 1.1111111111; /* round(40 / 36) */
+
+    /* `h2` */
+    --prose-h2-font-size: 1.5em; /* em(24, 16) */
+    --prose-h2-margin-top: 2em; /* em(48, 24) */
+    --prose-h2-margin-bottom: 1em; /* em(24, 24) */
+    --prose-h2-line-height: 1.3333333333; /* round(32 / 24) */
+
+    /* `h3` */
+    --prose-h3-font-size: 1.25em; /* em(20, 16) */
+    --prose-h3-margin-top: 1.6em; /* em(32, 20) */
+    --prose-h3-margin-bottom: 0.6em; /* em(12, 20) */
+    --prose-h3-line-height: 1.6; /* round(32 / 20) */
+
+    /* `h4` */
+    --prose-h4-marginTop: 1.5em; /* em(24, 16) */
+    --prose-h4-marginBottom: 0.5em; /* em(8, 16) */
+    --prose-h4-lineHeight: 1.5; /* round(24 / 16) */
+
+    /* `img` */
+    --prose-img-margin-top: 2em; /* em(32, 16) */
+    --prose-img-margin-bottom: 2em; /* em(32, 16) */
+
+    /* `picture` */
+    --prose-picture-margin-top: 2em; /* em(32, 16) */
+    --prose-picture-margin-bottom: 2em; /* em(32, 16) */
+
+    /* `picture > img` */
+    /* marginTop: 0; */
+    /* marginBottom: 0; */
+
+    /* `video` */
+    --prose-video-margin-top: 2em; /* em(32, 16) */
+    --prose-video-margin-bottom: 2em; /* em(32, 16) */
+
+    /* `kbd` */
+    --prose-kbd-font-size: 0.875em; /* em(14, 16) */
+    --prose-kbd-border-radius: 0.3125rem; /* rem(5) */
+    --prose-kbd-padding-top: 0.1875em; /* em(3, 16) */
+    --prose-kbd-padding-inline-end: 0.375em; /* em(6, 16) */
+    --prose-kbd-padding-bottom: 0.1875em; /* em(3, 16) */
+    --prose-kbd-padding-inline-start: 0.375em; /* em(6, 16) */
+
+    /* `code` */
+    --prose-code-font-size: 0.875em; /* em(14, 16) */
+
+    /* `h2 code` */
+    --prose-h2-code-font-size: 0.875em; /* em(21, 24) */
+
+    /* `h3 code` */
+    --prose-h3-code-font-size: 0.9em; /* em(18, 20) */
+
+    /* `pre` */
+    --prose-pre-font-size: 0.875em; /* em(14, 16) */
+    --prose-pre-line-height: 1.7142857143; /* round(24 / 14) */
+    --prose-pre-margin-top: 1.7142857143em; /* em(24, 14) */
+    --prose-pre-margin-bottom: 1.7142857143em; /* em(24, 14) */
+    --prose-pre-border-tadius: 0.375rem; /* rem(6) */
+    --prose-pre-padding-top: 0.8571428571em; /* em(12, 14) */
+    --prose-pre-padding-inline-end: 1.1428571429em; /* em(16, 14) */
+    --prose-pre-padding-bottom: 0.8571428571em; /* em(12, 14) */
+    --prose-pre-padding-inline-start: 1.1428571429em; /* em(16, 14) */
+
+    /* `ol` */
+    --prose-ol-margin-top: 1.25em; /* em(20, 16) */
+    --prose-ol-margin-bottom: 1.25em; /* em(20, 16) */
+    --prose-ol-padding-inline-start: 1.625em; /* em(26, 16) */
+
+    /* `ul` */
+    --prose-ul-margin-top: 1.25em; /* em(20, 16) */
+    --prose-ul-margin-bottom: 1.25em; /* em(20, 16) */
+    --prose-ul-padding-inline-start: 1.625em; /* em(26, 16) */
+
+    /* `li` */
+    --prose-li-margin-top: 0.5em; /* em(8, 16) */
+    --prose-li-margin-bottom: 0.5em; /* em(8, 16) */
+
+    /* `ol > li` */
+    --prose-ol-li-padding-inline-start: 0.375em; /* em(6, 16) */
+
+    /* `ul > li` */
+    --prose-ul-li-padding-inline-start: 0.375em; /* em(6, 16) */
+
+    /* `> ul > li p` */
+    --prose-ul-li-p-margin-top: 0.75em; /* em(12, 16) */
+    --prose-ul-li-p-margin-bottom: 0.75em; /* em(12, 16) */
+
+    /* `> ul > li > p:first-child` */
+    --prose-ul-li-p-first-child-margin-top: 1.25em; /* em(20, 16) */
+
+    /* `> ul > li > p:last-child` */
+    --prose-ul-li-p-last-child-margin-bottom: 1.25em; /* em(20, 16) */
+
+    /* `> ol > li > p:first-child` */
+    --prose-ol-li-p-first-child-margin-top: 1.25em; /* em(20, 16) */
+
+    /* `> ol > li > p:last-child` */
+    --prose-ol-li-p-last-child-margin-bottom: 1.25em; /* em(20, 16) */
+
+    /* `ul ul, ul ol, ol ul, ol ol` */
+    --prose-ul-ul-margin-top: 0.75em; /* em(12, 16) */
+    --prose-ul-ul-margin-bottom: 0.75em; /* em(12, 16) */
+
+    /* `dl` */
+    --prose-dl-margin-top: 1.25em; /* em(20, 16) */
+    --prose-dl-margin-bottom: 1.25em; /* em(20, 16) */
+
+    /* `dt` */
+    --prose-dt-margin-top: 1.25em; /* em(20, 16) */
+
+    /* `dd` */
+    --prose-dd-margin-top: 0.5em; /* em(8, 16) */
+    --prose-dd-padding-inline-start: 1.625em; /* em(26, 16) */
+
+    /* `hr` */
+    --prose-hr-margin-top: 3em; /* em(48, 16) */
+    --prose-hr-margin-bottom: 3em; /* em(48, 16) */
+
+    /* `hr + *` */
+    /* marginTop: 0; */
+
+    /* `h2 + *` */
+    /* marginTop: 0; */
+
+    /* `h3 + *` */
+    /* marginTop: 0; */
+
+    /* `h4 + *` */
+    /* marginTop: 0; */
+
+    /* `table` */
+    --prose-table-font-size: 0.875em; /* em(14, 16) */
+    --prose-table-line-height: 1.7142857143; /* round(24 / 14) */
+
+    /* `thead th` */
+    --prose-thead-th-padding-inline-end: 0.5714285714em; /* em(8, 14) */
+    --prose-thead-th-padding-bottom: 0.5714285714em; /* em(8, 14) */
+    --prose-thead-th-padding-inline-start: 0.5714285714em; /* em(8, 14) */
+
+    /* `thead th:first-child` */
+    --prose-thead-th-first-child-padding-inline-start: 0;
+
+    /* `thead th:last-child` */
+    --prose-thead-th-last-child-padding-inline-end: 0;
+
+    /* `tbody td, tfoot td` */
+    --prose-td-padding-top: 0.5714285714em; /* em(8, 14) */
+    --prose-td-padding-inline-end: 0.5714285714em; /* em(8, 14) */
+    --prose-td-padding-bottom: 0.5714285714em; /* em(8, 14) */
+    --prose-td-padding-inline-start: 0.5714285714em; /* em(8, 14) */
+
+    /* 'tbody td:first-child, tfoot td:first-child' */
+    --prose-td-first-child-padding-inline-start: 0;
+
+    /* `tbody td:last-child, tfoot td:last-child` */
+    --prose-td-last-child-padding-inline-end: 0;
+
+    /* `figure` */
+    --prose-figure-margin-top: 2em; /* em(32, 16) */
+    --prose-figure-margin-bottom: 2em; /* em(32, 16) */
+
+    /* `figure > *` */
+    /* marginTop: 0; */
+    /* marginBottom: 0; */
+
+    /* `figcaption` */
+    --prose-figcaption-font-size: 0.875em; /* em(14, 16) */
+    --prose-figcaption-line-height: 1.4285714286; /* round(20 / 14) */
+    --prose-figcaption-margin-top: 0.8571428571em; /* em(12, 14) */
+  }
+
+  /* 18px font size */
+  @container style(--prose-size: lg) {
+    --prose-font-size: 1.125rem; /* rem(18) */
+    --prose-line-height: 1.7777777778; /* round(32 / 18) */
+    /* `p` */
+    --prose-p-margin-top: 1.3333333333em; /* em(24, 18) */
+    --prose-p-margin-bottom: 1.3333333333em; /* em(24, 18) */
+
+    /* `[class~="lead"]` */
+    --prose-lead-font-size: 1.2222222222em; /* em(22, 18) */
+    --prose-lead-line-height: 1.4545454545; /* round(32 / 22) */
+    --prose-lead-margin-top: 1.0909090909em; /* em(24, 22) */
+    --prose-lead-margin-bottom: 1.0909090909em; /* em(24, 22) */
+
+    /* ``blockquote */
+    --prose-blockquote-margin-top: 1.6666666667em; /* em(40, 24) */
+    --prose-blockquote-margin-bottom: 1.6666666667em; /* em(40, 24) */
+    --prose-blockquote-padding-inline-start: 1em; /* em(24, 24) */
+
+    /* `h1` */
+    --prose-h1-font-size: 2.6666666667em; /* em(48, 18) */
+    --prose-h1-margin-top: 0;
+    --prose-h1-margin-bottom: 0.8333333333em; /* em(40, 48) */
+    --prose-h1-line-height: 1; /* round(48 / 48) */
+
+    /* `h2` */
+    --prose-h2-font-size: 1.6666666667em; /* em(30, 18) */
+    --prose-h2-margin-top: 1.8666666667em; /* em(56, 30) */
+    --prose-h2-margin-bottom: 1.0666666667em; /* em(32, 30) */
+    --prose-h2-line-height: 1.3333333333; /* round(40 / 30) */
+
+    /* `h3` */
+    --prose-h3-font-size: 1.3333333333em; /* em(24, 18) */
+    --prose-h3-margin-top: 1.6666666667em; /* em(40, 24) */
+    --prose-h3-margin-bottom: 0.6666666667em; /* em(16, 24) */
+    --prose-h3-line-height: 1.5; /* round(36 / 24) */
+
+    /* `h4` */
+    --prose-h4-margin-top: 1.7777777778em; /* em(32, 18) */
+    --prose-h4-margin-bottom: 0.4444444444em; /* em(8, 18) */
+    --prose-h4-line-height: 1.5555555556; /* round(28 / 18) */
+
+    /* `img` */
+    --prose-img-margin-top: 1.7777777778em; /* em(32, 18) */
+    --prose-img-margin-bottom: 1.7777777778em; /* em(32, 18) */
+
+    /* `picture` */
+    --prose-picture-margin-top: 1.7777777778em; /* em(32, 18) */
+    --prose-picture-margin-bottom: 1.7777777778em; /* em(32, 18) */
+
+    /* `picture > img` */
+    /* marginTop: 0; */
+    /* marginBottom: 0; */
+
+    /* `video` */
+    --prose-video-margin-top: 1.7777777778em; /* em(32, 18) */
+    --prose-video-margin-bottom: 1.7777777778em; /* em(32, 18) */
+
+    /* `kbd` */
+    --prose-kbd-font-size: 0.8888888889em; /* em(16, 18) */
+    --prose-kbd-border-radius: 0.3125rem; /* rem(5) */
+    --prose-kbd-padding-top: 0.2222222222em; /* em(4, 18) */
+    --prose-kbd-padding-inline-end: 0.4444444444em; /* em(8, 18) */
+    --prose-kbd-padding-bottom: 0.2222222222em; /* em(4, 18) */
+    --prose-kbd-padding-inline-start: 0.4444444444em; /* em(8, 18) */
+
+    /* `code` */
+    --prose-code-font-size: 0.8888888889em; /* em(16, 18) */
+
+    /* `h2 code` */
+    --prose-h2-code-font-size: 0.8666666667em; /* em(26, 30) */
+
+    /* `h3 code` */
+    --prose-h3-code-font-size: 0.875em; /* em(21, 24) */
+
+    /* `pre` */
+    --prose-pre-font-size: 0.8888888889em; /* em(16, 18) */
+    --prose-pre-line-height: 1.75; /* round(28 / 16) */
+    --prose-pre-margin-top: 2em; /* em(32, 16) */
+    --prose-pre-margin-bottom: 2em; /* em(32, 16) */
+    --prose-pre-border-radius: 0.375rem; /* rem(6) */
+    --prose-pre-padding-top: 1em; /* em(16, 16) */
+    --prose-pre-padding-inline-end: 1.5em; /* em(24, 16) */
+    --prose-pre-padding-bottom: 1em; /* em(16, 16) */
+    --prose-pre-padding-inline-start: 1.5em; /* em(24, 16) */
+
+    /* `ol` */
+    --prose-ol-margin-top: 1.3333333333em; /* em(24, 18) */
+    --prose-ol-margin-bottom: 1.3333333333em; /* em(24, 18) */
+    --prose-ol-padding-inline-start: 1.5555555556em; /* em(28, 18) */
+
+    /* `ul` */
+    --prose-ul-margin-top: 1.3333333333em; /* em(24, 18) */
+    --prose-ul-margin-bottom: 1.3333333333em; /* em(24, 18) */
+    --prose-ul-padding-inline-start: 1.5555555556em; /* em(28, 18) */
+
+    /* `li` */
+    --prose-li-margin-top: 0.6666666667em; /* em(12, 18) */
+    --prose-li-margin-bottom: 0.6666666667em; /* em(12, 18) */
+
+    /* `ol > li` */
+    --prose-ol-li-padding-inline-start: 0.4444444444em; /* em(8, 18) */
+
+    /* `ul > li` */
+    --prose-ul-li-padding-inline-start: 0.4444444444em; /* em(8, 18) */
+
+    /* `> ul > li p` */
+    --prose-ul-li-p-margin-top: 0.8888888889em; /* em(16, 18) */
+    --prose-ul-li-p-margin-bottom: 0.8888888889em; /* em(16, 18) */
+
+    /* `> ul > li > p:first-child` */
+    --prose-ul-li-p-first-child-margin-top: 1.3333333333em; /* em(24, 18) */
+
+    /* `> ul > li > p:last-child` */
+    --prose-ul-li-p-last-child-margin-bottom: 1.3333333333em; /* em(24, 18) */
+
+    /* `> ol > li > p:first-child` */
+    --prose-ol-li-p-first-child-margin-top: 1.3333333333em; /* em(24, 18) */
+
+    /* `> ol > li > p:last-child` */
+    --prose-ol-li-p-last-child-margin-bottom: 1.3333333333em; /* em(24, 18) */
+
+    /* `ul ul, ul ol, ol ul, ol ol` */
+    --prose-ul-ul-margin-top: 0.8888888889em; /* em(16, 18) */
+    --prose-ul-ul-margin-bottom: 0.8888888889em; /* em(16, 18) */
+
+    /* `dl` */
+    --prose-dl-margin-top: 1.3333333333em; /* em(24, 18) */
+    --prose-dl-margin-bottom: 1.3333333333em; /* em(24, 18) */
+
+    /* `dt` */
+    --prose-dt-margin-top: 1.3333333333em; /* em(24, 18) */
+
+    /* `dd` */
+    --prose-dd-margin-top: 0.6666666667em; /* em(12, 18) */
+    --prose-dd-padding-inline-start: 1.5555555556em; /* em(28, 18) */
+
+    /* `hr` */
+    --prose-hr-margin-top: 3.1111111111em; /* em(56, 18) */
+    --prose-hr-margin-bottom: 3.1111111111em; /* em(56, 18) */
+
+    /* `hr + *` */
+    /* marginTop: 0; */
+
+    /* `h2 + *` */
+    /* marginTop: 0; */
+
+    /* `h3 + *` */
+    /* marginTop: 0; */
+
+    /* `h4 + *` */
+    /* marginTop: 0; */
+
+    /* `table` */
+    --prose-table-font-size: 0.8888888889em; /* em(16, 18) */
+    --prose-table-line-height: 1.5; /* round(24 / 16) */
+
+    /* `thead th` */
+    --prose-thead-th-padding-inline-end: 0.75em; /* em(12, 16) */
+    --prose-thead-th-padding-bottom: 0.75em; /* em(12, 16) */
+    --prose-thead-th-padding-inline-start: 0.75em; /* em(12, 16) */
+
+    /* `thead th:first-child` */
+    --prose-thead-th-first-child-padding-inline-start: 0;
+
+    /* `thead th:last-child` */
+    --prose-thead-th-last-child-padding-inline-end: 0;
+
+    /* `tbody td, tfoot td` */
+    --prose-td-padding-top: 0.75em; /* em(12, 16) */
+    --prose-td-padding-inline-end: 0.75em; /* em(12, 16) */
+    --prose-td-padding-bottom: 0.75em; /* em(12, 16) */
+    --prose-td-padding-inline-start: 0.75em; /* em(12, 16) */
+
+    /* `tbody td:first-child, tfoot td:first-child` */
+    --prose-td-first-child-padding-inline-start: 0;
+
+    /* `tbody td:last-child, tfoot td:last-child` */
+    --prose-td-last-child-padding-inline-end: 0;
+
+    /* `figure` */
+    --prose-figure-margin-top: 1.7777777778em; /* em(32, 18) */
+    --prose-figure-margin-bottom: 1.7777777778em; /* em(32, 18) */
+
+    /* `figure > *` */
+    /* marginTop: 0; */
+    /* marginBottom: 0; */
+
+    /* `figcaption` */
+    --prose-figcaption-font-size: 0.8888888889em; /* em(16, 18) */
+    --prose-figcaption-line-height: 1.5; /* round(24 / 16) */
+    --prose-figcaption-margin-top: 1em; /* em(16, 16) */
+  }
+
+  /* 20px font size */
+  @container style(--prose-size: xl) {
+    --prose-font-size: 1.25rem; /* rem(20) */
+    --prose-line-height: 1.8; /* round(36 / 20) */
+
+    /* `p` */
+    --prose-p-margin-top: 1.2em; /* em(24, 20) */
+    --prose-p-margin-bottom: 1.2em; /* em(24, 20) */
+
+    /* `[class~="lead"]` */
+    --prose-lead-font-size: 1.2em; /* em(24, 20) */
+    --prose-lead-line-height: 1.5; /* round(36 / 24) */
+    --prose-lead-margin-top: 1em; /* em(24, 24) */
+    --prose-lead-margin-bottom: 1em; /* em(24, 24) */
+
+    /* `blockquote` */
+    --prose-blockquote-margin-top: 1.6em; /* em(48, 30) */
+    --prose-blockquote-margin-bottom: 1.6em; /* em(48, 30) */
+    --prose-blockquote-padding-inline-start: 1.0666666667em; /* em(32, 30) */
+
+    /* `h1` */
+    --prose-h1-font-size: 2.8em; /* em(56, 20) */
+    --prose-h1-margin-top: 0;
+    --prose-h1-margin-bottom: 0.8571428571em; /* em(48, 56) */
+    --prose-h1-line-height: 1; /* round(56 / 56) */
+
+    /* `h2` */
+    --prose-h2-font-size: 1.8em; /* em(36, 20) */
+    --prose-h2-margin-top: 1.5555555556em; /* em(56, 36) */
+    --prose-h2-margin-bottom: 0.8888888889em; /* em(32, 36) */
+    --prose-h2-line-height: 1.1111111111; /* round(40 / 36) */
+
+    /* `h3` */
+    --prose-h3-font-size: 1.5em; /* em(30, 20) */
+    --prose-h3-margin-top: 1.6em; /* em(48, 30) */
+    --prose-h3-margin-bottom: 0.6666666667em; /* em(20, 30) */
+    --prose-h3-line-height: 1.3333333333; /* round(40 / 30) */
+
+    /* `h4` */
+    --prose-h4-margin-top: 1.8em; /* em(36, 20) */
+    --prose-h4-margin-bottom: 0.6em; /* em(12, 20) */
+    --prose-h4-line-height: 1.6; /* round(32 / 20) */
+
+    /* `img` */
+    --prose-img-margin-top: 2em; /* em(40, 20) */
+    --prose-img-margin-bottom: 2em; /* em(40, 20) */
+
+    /* `picture` */
+    --prose-picture-margin-top: 2em; /* em(40, 20) */
+    --prose-picture-margin-bottom: 2em; /* em(40, 20) */
+
+    /* `picture > img` */
+    /* marginTop: 0; */
+    /* marginBottom: 0; */
+
+    /* `video` */
+    --prose-video-margin-top: 2em; /* em(40, 20) */
+    --prose-video-margin-bottom: 2em; /* em(40, 20) */
+
+    /* `kbd` */
+    --prose-kbd-font-size: 0.9em; /* em(18, 20) */
+    --prose-kbd-border-radius: 0.3125rem; /* rem(5) */
+    --prose-kbd-padding-top: 0.25em; /* em(5, 20) */
+    --prose-kbd-padding-inline-end: 0.4em; /* em(8, 20) */
+    --prose-kbd-padding-bottom: 0.25em; /* em(5, 20) */
+    --prose-kbd-padding-inline-start: 0.4em; /* em(8, 20) */
+
+    /* `code` */
+    --prose-code-font-size: 0.9em; /* em(18, 20) */
+
+    /* `h2 code` */
+    --prose-h2-code-font-size: 0.8611111111em; /* em(31, 36) */
+
+    /* `h3 code` */
+    --prose-h3-code-font-size: 0.9em; /* em(27, 30) */
+
+    /* `pre` */
+    --prose-pre-font-size: 0.9em; /* em(18, 20) */
+    --prose-pre-line-height: 1.7777777778; /* round(32 / 18) */
+    --prose-pre-margin-top: 2em; /* em(36, 18) */
+    --prose-pre-margin-bottom: 2em; /* em(36, 18) */
+    --prose-pre-border-radius: 0.5rem; /* rem(8) */
+    --prose-pre-padding-top: 1.1111111111em; /* em(20, 18) */
+    --prose-pre-padding-inline-end: 1.3333333333em; /* em(24, 18) */
+    --prose-pre-padding-bottom: 1.1111111111em; /* em(20, 18) */
+    --prose-pre-padding-inline-start: 1.3333333333em; /* em(24, 18) */
+
+    /* `ol` */
+    --prose-ol-margin-top: 1.2em; /* em(24, 20) */
+    --prose-ol-margin-bottom: 1.2em; /* em(24, 20) */
+    --prose-ol-padding-inline-start: 1.6em; /* em(32, 20) */
+
+    /* `ul` */
+    --prose-ul-margin-top: 1.2em; /* em(24, 20) */
+    --prose-ul-margin-bottom: 1.2em; /* em(24, 20) */
+    --prose-ul-padding-inline-start: 1.6em; /* em(32, 20) */
+
+    /* `li` */
+    --prose-li-margin-top: 0.6em; /* em(12, 20) */
+    --prose-li-margin-bottom: 0.6em; /* em(12, 20) */
+
+    /* `ol > li` */
+    --prose-ol-li-padding-inline-start: 0.4em; /* em(8, 20) */
+
+    /* `ul > li` */
+    --prose-ul-li-padding-inline-start: 0.4em; /* em(8, 20) */
+
+    /* `> ul > li p` */
+    --prose-ul-li-p-margin-top: 0.8em; /* em(16, 20) */
+    --prose-ul-li-p-margin-bottom: 0.8em; /* em(16, 20) */
+
+    /* `> ul > li > p:first-child` */
+    --prose-ul-li-p-first-child-margin-top: 1.2em; /* em(24, 20) */
+
+    /* `> ul > li > p:last-child` */
+    --prose-ul-li-p-last-child-margin-bottom: 1.2em; /* em(24, 20) */
+
+    /* `> ol > li > p:first-child` */
+    --prose-ol-li-p-first-child-margin-top: 1.2em; /* em(24, 20) */
+
+    /* `> ol > li > p:last-child` */
+    --prose-ol-li-p-last-child-margin-bottom: 1.2em; /* em(24, 20) */
+
+    /* `ul ul, ul ol, ol ul, ol ol` */
+    --prose-ul-ul-margin-top: 0.8em; /* em(16, 20) */
+    --prose-ul-ul-margin-bottom: 0.8em; /* em(16, 20) */
+
+    /* `dl` */
+    --prose-dl-margin-top: 1.2em; /* em(24, 20) */
+    --prose-dl-margin-bottom: 1.2em; /* em(24, 20) */
+
+    /* `dt` */
+    --prose-dt-margin-top: 1.2em; /* em(24, 20) */
+
+    /* `dd` */
+    --prose-dd-margin-top: 0.6em; /* em(12, 20) */
+    --prose-dd-padding-inline-start: 1.6em; /* em(32, 20) */
+
+    /* `hr` */
+    --prose-hr-margin-top: 2.8em; /* em(56, 20) */
+    --prose-hr-margin-bottom: 2.8em; /* em(56, 20) */
+
+    /* `hr + *` */
+    /* marginTop: 0; */
+
+    /* `h2 + *` */
+    /* marginTop: 0; */
+
+    /* `h3 + *` */
+    /* marginTop: 0; */
+
+    /* `h4 + *` */
+    /* marginTop: 0; */
+
+    /* `table` */
+    --prose-table-font-size: 0.9em; /* em(18, 20) */
+    --prose-table-line-height: 1.5555555556; /* round(28 / 18) */
+
+    /* `thead th` */
+    --prose-thead-th-padding-inline-end: 0.6666666667em; /* em(12, 18) */
+    --prose-thead-th-padding-bottom: 0.8888888889em; /* em(16, 18) */
+    --prose-thead-th-padding-inline-start: 0.6666666667em; /* em(12, 18) */
+
+    /* `thead th:first-child` */
+    --prose-thead-th-first-child-padding-inline-start: 0;
+
+    /* `thead th:last-child` */
+    --prose-thead-th-last-child-padding-inline-end: 0;
+
+    /* `tbody td, tfoot td` */
+    --prose-td-padding-top: 0.8888888889em; /* em(16, 18) */
+    --prose-td-padding-inline-end: 0.6666666667em; /* em(12, 18) */
+    --prose-td-padding-bottom: 0.8888888889em; /* em(16, 18) */
+    --prose-td-padding-inline-start: 0.6666666667em; /* em(12, 18) */
+
+    /* `tbody td:first-child, tfoot td:first-child` */
+    --prose-td-first-child-padding-inline-start: 0;
+
+    /* `tbody td:last-child, tfoot td:last-child` */
+    --prose-td-last-child-padding-inline-end: 0;
+
+    /* `figure` */
+    --prose-figure-margin-top: 2em; /* em(40, 20) */
+    --prose-figure-margin-bottom: 2em; /* em(40, 20) */
+
+    /* `figure > *` */
+    /* marginTop: 0; */
+    /* marginBottom: 0; */
+
+    /* `figcaption` */
+    --prose-figcaption-font-size: 0.9em; /* em(18, 20) */
+    --prose-figcaption-line-height: 1.5555555556; /* round(28 / 18) */
+    --prose-figcaption-margin-top: 1em; /* em(18, 18) */
+  }
+
+  /* 24px font size */
+  @container style(--prose-size: 2xl) {
+    --prose-font-size: 1.5rem; /* rem(24) */
+    --prose-line-height: 1.6666666667; /* round(40 / 24) */
+
+    /* `p` */
+    --prose-p-margin-top: 1.3333333333em; /* em(32, 24) */
+    --prose-p-margin-bottom: 1.3333333333em; /* em(32, 24) */
+
+    /* `[class~="lead"]` */
+    --prose-lead-font-size: 1.25em; /* em(30, 24) */
+    --prose-lead-line-height: 1.4666666667; /* round(44 / 30) */
+    --prose-lead-margin-top: 1.0666666667em; /* em(32, 30) */
+    --prose-lead-margin-bottom: 1.0666666667em; /* em(32, 30) */
+
+    /* `blockquote` */
+    --prose-blockquote-margin-top: 1.7777777778em; /* em(64, 36) */
+    --prose-blockquote-margin-bottom: 1.7777777778em; /* em(64, 36) */
+    --prose-blockquote-padding-inline-start: 1.1111111111em; /* em(40, 36) */
+
+    /* `h1` */
+    --prose-h1-font-size: 2.6666666667em; /* em(64, 24) */
+    --prose-h1-margin-top: 0;
+    --prose-h1-margin-bottom: 0.875em; /* em(56, 64) */
+    --prose-h1-line-height: 1em; /* round(64 / 64) */
+
+    /* `h2` */
+    --prose-h2-font-size: 2em; /* em(48, 24) */
+    --prose-h2-margin-top: 1.5em; /* em(72, 48) */
+    --prose-h2-margin-bottom: 0.8333333333em; /* em(40, 48) */
+    --prose-h2-line-height: 1.0833333333em; /* round(52 / 48) */
+
+    /* `h3` */
+    --prose-h3-font-size: 1.5em; /* em(36, 24) */
+    --prose-h3-margin-top: 1.5555555556em; /* em(56, 36) */
+    --prose-h3-margin-bottom: 0.6666666667em; /* em(24, 36) */
+    --prose-h3-line-height: 1.2222222222; /* round(44 / 36) */
+
+    /* `h4` */
+    --prose-h4-margin-top: 1.6666666667em; /* em(40, 24) */
+    --prose-h4-margin-bottom: 0.6666666667em; /* em(16, 24) */
+    --prose-h4-line-height: 1.5; /* round(36 / 24) */
+
+    /* `img` */
+    --prose-img-margin-top: 2em; /* em(48, 24) */
+    --prose-img-margin-bottom: 2em; /* em(48, 24) */
+
+    /* `picture` */
+    --prose-picture-margin-top: 2em; /* em(48, 24) */
+    --prose-picture-margin-bottom: 2em; /* em(48, 24) */
+
+    /* `picture > img` */
+    /* marginTop: 0; */
+    /* marginBottom: 0; */
+
+    /* `video` */
+    --prose-video-margin-top: 2em; /* em(48, 24) */
+    --prose-video-margin-bottom: 2em; /* em(48, 24) */
+
+    /* `kbd` */
+    --prose-kbd-font-size: 0.8333333333em; /* em(20, 24) */
+    --prose-kbd-border-radius: 0.375rem; /* rem(6) */
+    --prose-kbd-padding-top: 0.25em; /* em(6, 24) */
+    --prose-kbd-padding-inline-end: 0.3333333333em; /* em(8, 24) */
+    --prose-kbd-padding-bottom: 0.25em; /* em(6, 24) */
+    --prose-kbd-padding-inline-start: 0.3333333333em; /* em(8, 24) */
+
+    /* `code` */
+    --prose-code-font-size: 0.8333333333em; /* em(20, 24) */
+
+    /* `h2 code` */
+    --prose-h2-code-font-size: 0.875em; /* em(42, 48) */
+
+    /* `h3 code` */
+    --prose-h3-code-font-size: 0.8888888889em; /* em(32, 36) */
+
+    /* `pre` */
+    --prose-pre-font-size: 0.8333333333em; /* em(20, 24) */
+    --prose-pre-line-height: 1.8; /* round(36 / 20) */
+    --prose-pre-margin-top: 2em; /* em(40, 20) */
+    --prose-pre-margin-bottom: 2em; /* em(40, 20) */
+    --prose-pre-border-radius: 0.5rem; /* rem(8) */
+    --prose-pre-padding-top: 1.2em; /* em(24, 20) */
+    --prose-pre-padding-inline-end: 1.6em; /* em(32, 20) */
+    --prose-pre-padding-bottom: 1.2em; /* em(24, 20) */
+    --prose-pre-padding-inline-start: 1.6em; /* em(32, 20) */
+
+    /* `ol` */
+    --prose-ol-margin-top: 1.3333333333em; /* em(32, 24) */
+    --prose-ol-margin-bottom: 1.3333333333em; /* em(32, 24) */
+    --prose-ol-padding-inline-start: 1.5833333333em; /* em(38, 24) */
+
+    /* `ul` */
+    --prose-ul-margin-top: 1.3333333333em; /* em(32, 24) */
+    --prose-ul-margin-bottom: 1.3333333333em; /* em(32, 24) */
+    --prose-ul-padding-inline-start: 1.5833333333em; /* em(38, 24) */
+
+    /* `li` */
+    --prose-li-margin-top: 0.5em; /* em(12, 24) */
+    --prose-li-margin-bottom: 0.5em; /* em(12, 24) */
+
+    /* `ol > li` */
+    --prose-ol-li-padding-inline-start: 0.4166666667em; /* em(10, 24) */
+
+    /* `ul > li` */
+    --prose-ul-li-padding-inline-start: 0.4166666667em; /* em(10, 24) */
+
+    /* `> ul > li p` */
+    --prose-ul-li-p-margin-top: 0.8333333333em; /* em(20, 24) */
+    --prose-ul-li-p-margin-bottom: 0.8333333333em; /* em(20, 24) */
+
+    /* `> ul > li > p:first-child` */
+    --prose-ul-li-p-first-child-margin-top: 1.3333333333em; /* em(32, 24) */
+
+    /* `> ul > li > p:last-child` */
+    --prose-ul-li-p-last-child-margin-bottom: 1.3333333333em; /* em(32, 24) */
+
+    /* `> ol > li > p:first-child` */
+    --prose-ol-li-p-first-child-margin-top: 1.3333333333em; /* em(32, 24) */
+
+    /* `> ol > li > p:last-child` */
+    --prose-ol-li-p-last-child-margin-bottom: 1.3333333333em; /* em(32, 24) */
+
+    /* `ul ul, ul ol, ol ul, ol ol` */
+    --prose-ul-ul-margin-top: 0.6666666667em; /* em(16, 24) */
+    --prose-ul-ul-margin-bottom: 0.6666666667em; /* em(16, 24) */
+
+    /* `dl` */
+    --prose-dl-margin-top: 1.3333333333em; /* em(32, 24) */
+    --prose-dl-margin-bottom: 1.3333333333em; /* em(32, 24) */
+
+    /* `dt` */
+    --prose-dt-margin-top: 1.3333333333em; /* em(32, 24) */
+
+    /* `dd` */
+    --prose-dd-margin-top: 0.5em; /* em(12, 24) */
+    --prose-dd-padding-inline-start: 1.5833333333em; /* em(38, 24) */
+
+    /* `hr` */
+    --prose-hr-margin-top: 3em; /* em(72, 24) */
+    --prose-hr-margin-bottom: 3em; /* em(72, 24) */
+
+    /* `hr + *` */
+    /* marginTop: 0; */
+
+    /* `h2 + *` */
+    /* marginTop: 0; */
+
+    /* `h3 + *` */
+    /* marginTop: 0; */
+
+    /* `h4 + *` */
+    /* marginTop: 0; */
+
+    /* `table` */
+    --prose-table-font-size: 0.8333333333em; /* em(20, 24) */
+    --prose-table-line-height: 1.4; /* round(28 / 20) */
+
+    /* `thead th` */
+    --prose-thead-th-padding-inline-end: 0.6em; /* em(12, 20) */
+    --prose-thead-th-padding-bottom: 0.8em; /* em(16, 20) */
+    --prose-thead-th-padding-inline-start: 0.6em; /* em(12, 20) */
+
+    /* `thead th:first-child` */
+    --prose-thead-th-first-child-padding-inline-start: 0;
+
+    /* `thead th:last-child` */
+    --prose-thead-th-last-child-padding-inline-end: 0;
+
+    /* `tbody td, tfoot td` */
+    --prose-td-padding-top: 0.8em; /* em(16, 20) */
+    --prose-td-padding-inline-end: 0.6em; /* em(12, 20) */
+    --prose-td-padding-bottom: 0.8em; /* em(16, 20) */
+    --prose-td-padding-inline-start: 0.6em; /* em(12, 20) */
+
+    /* `tbody td:first-child, tfoot td:first-child` */
+    --prose-td-first-child-padding-inline-start: 0;
+
+    /* `tbody td:last-child, tfoot td:last-child` */
+    --prose-td-last-child-padding-inline-end: 0;
+
+    /* `figure` */
+    --prose-figure-margin-top: 2em; /* em(48, 24) */
+    --prose-figure-margin-bottom: 2em; /* em(48, 24) */
+
+    /* `figure > *` */
+    /* marginTop: 0; */
+    /* marginBottom: 0; */
+
+    /* `figcaption` */
+    --prose-figcaption-font-size: 0.8333333333em; /* em(20, 24) */
+    --prose-figcaption-line-height: 1.6; /* round(32 / 20) */
+    --prose-figcaption-margin-top: 1em; /* em(20, 20) */
+  }
+}
+
+/* Variable Defaults */
+.prose {
+  /* Max width */
+  --_prose-max-width: var(--prose-max-width, 100%);
+
+  /* Colors */
+  --_prose-color-body: var(--prose-color-body, inherit);
+  --_prose-color-headings: var(--prose-color-headings, inherit);
+  --_prose-color-counters: var(--prose-color-counters, #64748b);
+  --_prose-color-bullets: var(--prose-color-bullets, #cbd5e1);
+
+  /* Base text */
+  --_prose-font-size: var(--prose-font-size, inherit);
+  --_prose-line-height: var(--prose-line-height, inherit);
+  --_prose-font-family: var(--prose-font-family, inherit);
+
+  /* Links */
+  --_prose-link-font-weight: var(--prose-link-font-weight, inherit);
+  --_prose-link-color: var(--prose-link-color, inherit);
+  --_prose-link-text-decoration-style: var(
+    --prose-link-text-decoration-style,
+    initial
+  );
+  --_prose-link-text-decoration-color: var(
+    --prose-link-text-decoration-color,
+    initial
+  );
+  --_prose-link-text-decoration-line: var(
+    --prose-link-text-decoration-line,
+    underline
+  );
+  --_prose-link-text-decoration-thickness: var(
+    --prose-link-text-decoration-thickness,
+    initial
+  );
+  --_prose-link-text-underline-offset: var(
+    --prose-link-text-underline-offset,
+    initial
+  );
+
+  /* Strong */
+  --_prose-bold-font-weight: var(--prose-bold-font-weight, 600);
+  --_prose-bold-color: var(--prose-bold-color, inherit);
+
+  /* Lead */
+  --_prose-lead-font-size: var(--prose-lead-font-size, 1.25em); /* em(20, 16) */
+  --_prose-lead-line-height: var(--prose-lead-line-height, 1.6);
+  --_prose-lead-margin-top: var(--prose-lead-margin-top, 1.2em);
+  --_prose-lead-margin-bottom: var(--prose-lead-margin-bottom, 1.2em);
+  --_prose-lead-color: var(--prose-lead-color, initial);
+
+  /* Paragraph */
+  --_prose-p-margin-top: var(--prose-p-margin-top, 1em);
+  --_prose-p-margin-bottom: var(--prose-p-margin-bottom, 1em);
+
+  /* Blockquote */
+  --_prose-blockquote-quote-color: var(--prose-blockquote-quote-color, inherit);
+  --_prose-blockquote-border-color: var(
+    --prose-blockquote-border-color,
+    #e2e8f0
+  );
+  --_prose-blockquote-font-style: var(--prose-blockquote-font-style, italic);
+  --_prose-blockquote-font-weight: var(--prose-blockquote-font-weight, 500);
+  --_prose-blockquote-margin-top: var(--prose-blockquote-margin-top, 1.6em);
+  --_prose-blockquote-margin-bottom: var(
+    --prose-blockquote-margin-bottom,
+    1.6em
+  );
+  --_prose-blockquote-padding-inline-start: var(
+    --prose-blockquote-padding-inline-start,
+    1em
+  );
+
+  /* H1 */
+  --_prose-h1-font-size: var(--prose-h1-font-size, 2.25em);
+  --_prose-h1-line-height: var(--prose-h1-line-height, 1.1111111111);
+  --_prose-h1-margin-top: var(--prose-h1-margin-top, 0);
+  --_prose-h1-margin-bottom: var(--prose-h1-margin-bottom, 0.8888888889em);
+  --_prose-h1-color: var(
+    --prose-h1-color,
+    var(--_prose-color-headings, inherit)
+  );
+  --_prose-h1-font-weight: var(--prose-h1-font-weight, 800);
+  --_prose-h1-bold-font-weight: var(--prose-h1-bold-font-weight, 900);
+
+  /* H2 */
+  --_prose-h2-font-size: var(--prose-h2-font-size, 1.5em); /* em(24, 16) */
+  --_prose-h2-margin-top: var(--prose-h2-margin-top, 2em); /* em(48, 24) */
+  --_prose-h2-margin-bottom: var(
+    --prose-h2-margin-bottom,
+    1em
+  ); /* em(24, 24) */
+  --_prose-h2-line-height: var(
+    --prose-h2-line-height,
+    1.3333333333
+  ); /* round(32 / 24) */
+  --_prose-h2-color: var(
+    --prose-h2-color,
+    var(--_prose-color-headings, inherit)
+  );
+  --_prose-h2-font-weight: var(--prose-h2-font-weight, 700);
+  --_prose-h2-bold-font-weight: var(--prose-h2-bold-font-weight, 800);
+  --_prose-h2-code-font-size: var(--prose-h2-code-font-size, 0.875em);
+
+  /* H3 */
+  --_prose-h3-font-size: var(--prose-h3-font-size, 1.25em); /* em(20, 16) */
+  --_prose-h3-margin-top: var(--prose-h3-margin-top, 1.6em); /* em(32, 20) */
+  --_prose-h3-margin-bottom: var(
+    --prose-h3-margin-bottom,
+    0.6em
+  ); /* em(12, 20) */
+  --_prose-h3-line-height: var(
+    --prose-h3-line-height,
+    1.6
+  ); /* round(32 / 20) */
+  --_prose-h3-font-weight: var(--prose-h3-font-weight, 600);
+  --_prose-h3-bold-font-weight: var(--prose-h3-bold-font-weight, 700);
+  --_prose-h3-color: var(
+    --prose-h3-color,
+    var(--_prose-color-headings, inherit)
+  );
+  --_prose-h3-code-font-size: var(
+    --prose-h3-code-font-size,
+    0.9em
+  ); /* em(18, 20) */
+
+  /* H4 */
+  --_prose-h4-font-size: var(--prose-h4-font-size, 1em); /* em(16, 16) */
+  --_prose-h4-margin-top: var(--prose-h4-margin-top, 1.5em); /* em(24, 16) */
+  --_prose-h4-margin-bottom: var(
+    --prose-h4-margin-bottom,
+    0.5em
+  ); /* em(8, 16) */
+  --_prose-h4-line-height: var(
+    --prose-h4-line-height,
+    1.5
+  ); /* round(24 / 16) */
+  --_prose-h4-color: var(
+    --prose-h4-color,
+    var(--_prose-color-headings, inherit)
+  );
+  --_prose-h4-font-weight: var(--prose-h4-font-weight, 600);
+  --_prose-h4-bold-font-weight: var(--prose-h4-bold-font-weight, 700);
+
+  /* Img */
+  --_prose-img-margin-top: var(--prose-img-margin-top, 2em); /* em(32, 16) */
+  --_prose-img-margin-bottom: var(
+    --prose-img-margin-bottom,
+    2em
+  ); /* em(32, 16) */
+  --_prose-img-border-radius: var(--prose-img-border-radius, initial);
+
+  /* Video */
+  --_prose-video-margin-top: var(
+    --prose-video-margin-top,
+    2em
+  ); /* em(32, 16) */
+  --_prose-video-margin-bottom: var(
+    --prose-video-margin-bottom,
+    2em
+  ); /* em(32, 16) */
+
+  /* Picture */
+  --_prose-picture-margin-top: var(
+    --prose-picture-margin-top,
+    2em
+  ); /* em(32, 16) */
+  --_prose-picture-margin-bottom: var(
+    --prose-picture-margin-bottom,
+    2em
+  ); /* em(32, 16) */
+
+  /* Figure */
+  --_prose-figure-margin-top: var(
+    --prose-figure-margin-top,
+    2em
+  ); /* em(32, 16) */
+  --_prose-figure-margin-bottom: var(
+    --prose-figure-margin-bottom,
+    2em
+  ); /* em(32, 16) */
+
+  /* iFrame */
+  --_prose-iframe-margin-top: var(
+    --prose-iframe-margin-top,
+    2em
+  ); /* em(32, 16) */
+  --_prose-iframe-margin-bottom: var(
+    --prose-iframe-margin-bottom,
+    2em
+  ); /* em(32, 16) */
+
+  /* Fig Caption */
+  --_prose-figcaption-font-size: 0.875em; /* em(14, 16) */
+  --_prose-figcaption-line-height: 1.4285714286; /* round(20 / 14) */
+  --_prose-figcaption-margin-top: 0.8571428571em; /* em(12, 14) */
+  --_prose-figcaption-color: var(--prose-figcaption-color, #64748b);
+
+  /* Kbd */
+  --_prose-kbd-color: var(--prose-kbd-color, #0f172a);
+  --_prose-kbd-shadows: var(--prose-kbd-shadows, 15 23 42);
+  --_prose-kbd-font-size: var(--prose-kbd-font-size, 0.875em); /* em(14, 16) */
+  --_prose-kbd-border-radius: var(
+    --prose-kbd-border-radius,
+    0.3125rem
+  ); /* rem(5) */
+  --_prose-kbd-padding-top: var(
+    --prose-kbd-padding-top,
+    0.1875em
+  ); /* em(3, 16) */
+  --_prose-kbd-padding-inline-end: var(
+    --prose-kbd-padding-inline-end,
+    0.375em
+  ); /* em(6, 16) */
+  --_prose-kbd-padding-bottom: var(
+    --prose-kbd-padding-bottom,
+    0.1875em
+  ); /* em(3, 16) */
+  --_prose-kbd-padding-inline-start: var(
+    --prose-kbd-padding-inline-start,
+    0.375em
+  ); /* em(6, 16) */
+  --_prose-kbd-font-weight: var(--prose-kbd-font-weight, 500);
+
+  /* Code */
+  --_prose-code-font-size: var(
+    --prose-code-font-size,
+    0.875em
+  ); /* em(14, 16) */
+  --_prose-code-color: var(--prose-code-color, inherit);
+  --_prose-code-font-weight: var(--prose-code-font-weight, 600);
+
+  /* Pre */
+  --_prose-pre-font-size: var(--prose-pre-font-size, 0.875em); /* em(14, 16) */
+  --_prose-pre-line-height: var(
+    --prose-pre-line-height,
+    1.5
+  ); /* round(24 / 14) */
+  --_prose-pre-margin-top: var(
+    --prose-pre-margin-top,
+    1.7142857143em
+  ); /* em(24, 14) */
+  --_prose-pre-margin-bottom: var(
+    --prose-pre-margin-bottom,
+    1.7142857143em
+  ); /* em(24, 14) */
+  --_prose-pre-border-radius: var(
+    --prose-pre-border-radius,
+    0.375rem
+  ); /* rem(6) */
+  --_prose-pre-padding-top: var(
+    --prose-pre-padding-top,
+    0.8571428571em
+  ); /* em(12, 14) */
+  --_prose-pre-padding-bottom: var(
+    --prose-pre-padding-bottom,
+    0.8571428571em
+  ); /* em(12, 14) */
+  --_prose-pre-padding-inline-start: var(
+    --prose-pre-padding-inline-start,
+    1.1428571429em
+  ); /* em(16, 14) */
+  --_prose-pre-padding-inline-end: var(
+    --prose-pre-padding-inline-end,
+    1.1428571429em
+  ); /* em(16, 14) */
+  --_prose-pre-color: var(--prose-color-pre-code, #e2e8f0);
+  --_prose-pre-bg-color: var(--prose-pre-bg-color, #1e293b);
+  --_prose-pre-font-weight: var(--prose-pre-font-weight, 400);
+
+  /* Lists */
+  --_prose-ul-margin-top: var(--prose-ul-margin-top, 1.25em); /* em(20, 16) */
+  --_prose-ul-margin-bottom: var(
+    --prose-ul-margin-bottom,
+    1.25em
+  ); /* em(20, 16) */
+  --_prose-ul-padding-inline-start: var(
+    --prose-ul-padding-inline-start,
+    1.625em
+  ); /* em(26, 16) */
+  --_prose-ol-margin-top: var(--prose-ol-margin-top, 1.25em); /* em(20, 16) */
+  --_prose-ol-margin-bottom: var(
+    --prose-ol-margin-bottom,
+    1.25em
+  ); /* em(20, 16) */
+  --_prose-ol-padding-inline-start: var(
+    --prose-ol-padding-inline-start,
+    1.625em
+  ); /* em(26, 16) */
+  --_prose-li-margin-top: var(--prose-li-margin-top, 0.5em); /* em(8, 16) */
+  --_prose-li-margin-bottom: var(
+    --prose-li-margin-bottom,
+    0.5em
+  ); /* em(8, 16) */
+  --_prose-li-marker-font-weight: var(--prose-li-marker-font-weight, 400);
+  --_prose-ul-li-padding-inline-start: var(
+    --prose-ul-li-padding-inline-start,
+    0.375em
+  ); /* em(6, 16) */
+  --_prose-ol-li-padding-inline-start: var(
+    --prose-ol-li-padding-inline-start,
+    0.375em
+  ); /* em(6, 16) */
+  --_prose-ul-li-p-margin-top: var(
+    --prose-ul-li-p-margin-top,
+    0.75em
+  ); /* em(12, 16) */
+  --_prose-ul-li-p-margin-bottom: var(
+    --prose-ul-li-p-margin-bottom,
+    0.75em
+  ); /* em(12, 16) */
+  --_prose-ul-ul-margin-top: var(
+    --prose-ul-ul-margin-top,
+    0.75em
+  ); /* em(12, 16) */
+  --_prose-ul-ul-margin-bottom: var(
+    --prose-ul-ul-margin-bottom,
+    0.75em
+  ); /* em(12, 16) */
+  --_prose-ul-li-p-first-child-margin-top: var(
+    --prose-ul-li-p-first-child-margin-top,
+    1.25em
+  ); /* em(20, 16) */
+  --_prose-ul-li-p-last-child-margin-bottom: var(
+    --prose-ul-li-p-last-child-margin-bottom,
+    1.25em
+  ); /* em(20, 16) */
+  --_prose-ol-li-p-first-child-margin-top: var(
+    --prose-ol-li-p-first-child-margin-top,
+    1.25em
+  ); /* em(20, 16) */
+  --_prose-ol-li-p-last-child-margin-bottom: var(
+    --prose-ol-li-p-last-child-margin-bottom,
+    1.25em
+  ); /* em(20, 16) */
+
+  /* DL */
+  --_prose-dl-margin-top: var(--prose-dl-margin-top, 1.25em); /* em(20, 16) */
+  --_prose-dl-margin-bottom: var(
+    --prose-dl-margin-bottom,
+    1.25em
+  ); /* em(20, 16) */
+
+  /* DT */
+  --_prose-dt-color: var(--prose-dt-color, var(--_prose-color-headings));
+  --_prose-dt-font-weight: var(--prose-dt-font-weight, 600);
+  --_prose-dt-margin-top: var(--prose-dt-margin-top, 1.25em); /* em(20, 16) */
+
+  /* DD */
+  --_prose-dd-margin-top: var(--prose-dd-margin-top, 0.5em); /* em(8, 16) */
+  --_prose-dd-padding-inline-start: var(
+    --prose-dd-padding-inline-start,
+    1.625em
+  ); /* em(26, 16) */
+
+  /* HR */
+  --_prose-hr-margin-top: var(--prose-hr-margin-top, 3em); /* em(48, 16) */
+  --_prose-hr-margin-bottom: var(
+    --prose-hr-margin-bottom,
+    3em
+  ); /* em(48, 16) */
+  --_prose-hr-color: var(--prose-hr-color, #e2e8f0);
+
+  /* TABLE */
+  --_prose-table-font-size: var(
+    --prose-table-font-size,
+    0.875em
+  ); /* em(14, 16) */
+  --_prose-table-line-height: var(
+    --prose-table-line-height,
+    1.7142857143
+  ); /* round(24 / 14) */
+  --_prose-table-margin-top: var(
+    --prose-table-margin-top,
+    2em
+  ); /* em(32, 16) */
+  --_prose-table-margin-bottom: var(
+    --prose-table-margin-bottom,
+    2em
+  ); /* em(32, 16) */
+  --_prose-color-th-border-color: var(--prose-color-th-border-color, #cbd5e1);
+  --_prose-color-td-border-color: var(--prose-color-td-border-color, #e2e8f0);
+
+  /* TBODY TD */
+  --_prose-td-padding-top: var(
+    --prose-td-padding-top,
+    0.5714285714em
+  ); /* em(8, 14) */
+  --_prose-td-padding-inline-end: var(
+    --prose-td-padding-inline-end,
+    0.5714285714em
+  ); /* em(8, 14) */
+  --_prose-td-padding-bottom: var(
+    --prose-td-padding-bottom,
+    0.5714285714em
+  ); /* em(8, 14) */
+  --_prose-td-padding-inline-start: var(
+    --prose-td-padding-inline-start,
+    0.5714285714em
+  ); /* em(8, 14) */
+  --_prose-td-first-child-padding-inline-start: var(
+    --prose-td-first-child-padding-inline-start,
+    0
+  );
+  --_prose-td-last-child-padding-inline-end: var(
+    --prose-td-last-child-padding-inline-end,
+    0
+  );
+
+  /* THEAD TH */
+  --_prose-thead-th-padding-inline-end: var(
+    --prose-thead-th-padding-inline-end,
+    0.5714285714em
+  ); /* em(8, 14) */
+  --_prose-thead-th-padding-bottom: var(
+    --prose-thead-th-padding-bottom,
+    0.5714285714em
+  ); /* em(8, 14) */
+  --_prose-thead-th-padding-inline-start: var(
+    --prose-thead-th-padding-inline-start,
+    0.5714285714em
+  ); /* em(8, 14) */
+  --_prose-thead-th-font-weight: var(--prose-thead-th-font-weight, 600);
+  --_prose-thead-th-first-child-padding-inline-start: var(
+    --prose-thead-th-first-child-padding-inline-start,
+    0
+  );
+  --_prose-thead-th-last-child-padding-inline-end: var(
+    --prose-thead-th-last-child-padding-inline-end,
+    0
+  );
+}
+
+.prose-wrap {
+  &[data-size~='sm'] {
+    --prose-size: sm;
+  }
+
+  &[data-size~='base'] {
+    --prose-size: base;
+  }
+
+  &[data-size~='lg'] {
+    --prose-size: lg;
+  }
+
+  &[data-size~='xl'] {
+    --prose-size: xl;
+  }
+
+  &[data-size~='2xl'] {
+    --prose-size: 2xl;
+  }
+
+  @media (--viewport-sm) {
+    &[data-size~='sm\:sm'] {
+      --prose-size: sm;
+    }
+
+    &[data-size~='sm\:base'] {
+      --prose-size: base;
+    }
+
+    &[data-size~='sm\:lg'] {
+      --prose-size: lg;
+    }
+
+    &[data-size~='sm\:xl'] {
+      --prose-size: xl;
+    }
+
+    &[data-size~='sm\:2xl'] {
+      --prose-size: 2xl;
+    }
+  }
+
+  @media (--viewport-md) {
+    &[data-size~='md\:sm'] {
+      --prose-size: sm;
+    }
+
+    &[data-size~='md\:base'] {
+      --prose-size: base;
+    }
+
+    &[data-size~='md\:lg'] {
+      --prose-size: lg;
+    }
+
+    &[data-size~='md\:xl'] {
+      --prose-size: xl;
+    }
+
+    &[data-size~='md\:2xl'] {
+      --prose-size: 2xl;
+    }
+  }
+
+  @media (--viewport-lg) {
+    &[data-size~='lg\:sm'] {
+      --prose-size: sm;
+    }
+
+    &[data-size~='lg\:base'] {
+      --prose-size: base;
+    }
+
+    &[data-size~='lg\:lg'] {
+      --prose-size: lg;
+    }
+
+    &[data-size~='lg\:xl'] {
+      --prose-size: xl;
+    }
+
+    &[data-size~='lg\:2xl'] {
+      --prose-size: 2xl;
+    }
+  }
+
+  @media (--viewport-xl) {
+    &[data-size~='xl\:sm'] {
+      --prose-size: sm;
+    }
+
+    &[data-size~='xl\:base'] {
+      --prose-size: base;
+    }
+
+    &[data-size~='xl\:lg'] {
+      --prose-size: lg;
+    }
+
+    &[data-size~='xl\:xl'] {
+      --prose-size: xl;
+    }
+
+    &[data-size~='xl\:2xl'] {
+      --prose-size: 2xl;
+    }
+  }
+
+  @media (--viewport-2xl) {
+    &[data-size~='2xl\:sm'] {
+      --prose-size: sm;
+    }
+
+    &[data-size~='2xl\:base'] {
+      --prose-size: base;
+    }
+
+    &[data-size~='2xl\:lg'] {
+      --prose-size: lg;
+    }
+
+    &[data-size~='2xl\:xl'] {
+      --prose-size: xl;
+    }
+
+    &[data-size~='2xl\:2xl'] {
+      --prose-size: 2xl;
+    }
+  }
+}
+
+/* CSS */
+.prose {
+  max-width: var(--_prose-max-width);
+  color: var(--_prose-color-body);
+  font-size: var(--_prose-font-size);
+  line-height: var(--_prose-line-height);
+  font-family: var(--_prose-font-family);
+
+  & p {
+    margin-top: var(--_prose-p-margin-top); /* em(20, 16) */
+    margin-bottom: var(--_prose-p-margin-bottom); /* em(20, 16) */
+  }
+
+  & [class~='lead'] {
+    margin-top: var(--_prose-lead-margin-top);
+    margin-bottom: var(--_prose-lead-margin-bottom);
+    color: var(--_prose-lead-color);
+    font-size: var(--_prose-lead-font-size);
+    line-height: var(--_prose-lead-line-height);
+  }
+
+  & a {
+    color: var(--_prose-link-color);
+    font-weight: var(--_prose-link-font-weight);
+    text-decoration-line: var(--_prose-link-text-decoration-line);
+    text-decoration-style: var(--_prose-link-text-decoration-style);
+    text-decoration-color: var(--_prose-link-text-decoration-color);
+    text-underline-offset: var(--_prose-link-text-underline-offset);
+  }
+
+  & strong {
+    color: var(--_prose-bold-color);
+    font-weight: var(--_prose-bold-font-weight);
+  }
+
+  & a strong {
+    color: inherit;
+  }
+
+  & blockquote strong {
+    color: inherit;
+  }
+
+  & h1 strong {
+    color: inherit;
+    font-weight: var(--_prose-h1-bold-font-weight);
+  }
+
+  & h2 strong {
+    color: inherit;
+    font-weight: var(--_prose-h2-bold-font-weight);
+  }
+
+  & h3 strong {
+    color: inherit;
+    font-weight: var(--_prose-h3-bold-font-weight);
+  }
+
+  & h4 strong {
+    color: inherit;
+    font-weight: var(--_prose-h4-bold-font-weight);
+  }
+
+  & thead th strong {
+    color: inherit;
+  }
+
+  & img {
+    display: block; /* reset */
+    vertical-align: middle; /* reset */
+    margin-top: var(--_prose-img-margin-top);
+    margin-bottom: var(--_prose-img-margin-bottom);
+    border-radius: var(--_prose-img-border-radius);
+    max-width: 100%; /* reset */
+    height: auto; /* reset */
+  }
+
+  & h1 {
+    margin-top: var(--_prose-h1-margin-top);
+    margin-bottom: var(--_prose-h1-margin-bottom);
+    color: var(--_prose-h1-color);
+    font-weight: var(--_prose-h1-font-weight);
+    font-size: var(--_prose-h1-font-size);
+    line-height: var(--_prose-h1-line-height);
+  }
+
+  & h2 {
+    margin-top: var(--_prose-h2-margin-top);
+    margin-bottom: var(--_prose-h2-margin-bottom);
+    color: var(--_prose-h2-color);
+    font-weight: var(--_prose-h2-font-weight);
+    font-size: var(--_prose-h2-font-size);
+    line-height: var(--_prose-h2-line-height);
+  }
+
+  & h3 {
+    margin-top: var(--_prose-h3-margin-top);
+    margin-bottom: var(--_prose-h3-margin-bottom);
+    color: var(--_prose-h3-color);
+    font-weight: var(--_prose-h3-font-weight);
+    font-size: var(--_prose-h3-font-size);
+    line-height: var(--_prose-h3-line-height);
+  }
+
+  & h4 {
+    margin-top: var(--_prose-h4-margin-top);
+    margin-bottom: var(--_prose-h4-margin-bottom);
+    color: var(--_prose-h4-color);
+    font-weight: var(--_prose-h4-font-weight);
+    font-size: var(--_prose-h4-font-size);
+    line-height: var(--_prose-h4-line-height);
+  }
+
+  & hr + * {
+    margin-top: 0;
+  }
+
+  & h2 + * {
+    margin-top: 0;
+  }
+
+  & h3 + * {
+    margin-top: 0;
+  }
+
+  & h4 + * {
+    margin-top: 0;
+  }
+
+  & figure > * {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  & ol {
+    margin-top: var(--_prose-ol-margin-top);
+    margin-bottom: var(--_prose-ol-margin-bottom);
+    padding-inline-start: var(--_prose-ol-padding-inline-start);
+    list-style-type: decimal;
+
+    &[type='A'] {
+      list-style-type: upper-alpha;
+    }
+
+    &[type='a'] {
+      list-style-type: lower-alpha;
+    }
+
+    &[type='I'] {
+      list-style-type: upper-roman;
+    }
+
+    &[type='i'] {
+      list-style-type: lower-roman;
+    }
+
+    &[type='1'] {
+      list-style-type: decimal;
+    }
+  }
+
+  & ul {
+    margin-top: var(--_prose-ul-margin-top);
+    margin-bottom: var(--_prose-ul-margin-bottom);
+    padding-inline-start: var(--_prose-ul-padding-inline-start);
+    list-style-type: disc;
+  }
+
+  & li {
+    margin-top: var(--_prose-li-margin-top);
+    margin-bottom: var(--_prose-li-margin-bottom);
+  }
+
+  & ol > li {
+    padding-inline-start: var(
+      --_prose-ol-li-padding-inline-start
+    ); /* em(6, 16) */
+  }
+
+  & ul > li {
+    padding-inline-start: var(
+      --_prose-ul-li-padding-inline-start
+    ); /* em(6, 16) */
+  }
+
+  & > ul > li p {
+    margin-top: var(--_prose-ul-li-p-margin-top); /* em(12, 16) */
+    margin-bottom: var(--_prose-ul-li-p-margin-top); /* em(12, 16) */
+  }
+
+  & > ul > li > p:first-child {
+    margin-top: var(--_prose-ul-li-p-first-child-margin-top); /* em(20, 16) */
+  }
+
+  & > ul > li > p:last-child {
+    margin-bottom: var(
+      --_prose-ul-li-p-last-child-margin-bottom
+    ); /* em(20, 16) */
+  }
+
+  & > ol > li > p:first-child {
+    margin-top: var(--_prose-ol-li-p-first-child-margin-top); /* em(20, 16) */
+  }
+
+  & > ol > li > p:last-child {
+    margin-bottom: var(
+      --_prose-ul-li-p-last-child-margin-bottom
+    ); /* em(20, 16) */
+  }
+
+  & ul ul,
+  & ul ol,
+  & ol ul,
+  & ol ol {
+    margin-top: var(--_prose-ul-ul-margin-top); /* em(12, 16) */
+    margin-bottom: var(--_prose-ul-ul-margin-bottom); /* em(12, 16) */
+  }
+
+  & ol > li::marker {
+    color: var(--_prose-color-counters);
+    font-weight: var(--_prose-li-marker-font-weight);
+  }
+
+  & ul > li::marker {
+    color: var(--_prose-color-bullets);
+  }
+
+  & dl {
+    margin-top: var(--_prose-dl-margin-top); /* em(20, 16) */
+    margin-bottom: var(--_prose-dl-margin-bottom); /* em(20, 16) */
+  }
+
+  & dt {
+    margin-top: var(--_prose-dt-padding-inline-start); /* em(20, 16) */
+    color: var(--_prose-dt-color);
+    font-weight: var(--_prose-dt-font-weight);
+  }
+
+  & dd {
+    margin-top: var(--_prose-dd-margin-top); /* em(8, 16) */
+    padding-inline-start: var(
+      --_prose-dd-padding-inline-start
+    ); /* em(26, 16) */
+  }
+
+  & hr {
+    margin-top: var(--_prose-hr-margin-top);
+    margin-bottom: var(--_prose-hr-margin-bottom);
+    border-width: 0; /* reset */
+    border-top-width: 1px;
+    border-style: solid; /* reset */
+    border-color: var(--_prose-hr-color);
+  }
+
+  & blockquote {
+    margin-top: var(--_prose-blockquote-margin-top); /* em(32, 20) */
+    margin-bottom: var(--_prose-blockquote-margin-bottom); /* em(32, 20) */
+    margin-inline: 0; /* override */
+    border-inline-start-width: 0.25rem;
+    border-inline-start-style: solid;
+    border-inline-start-color: var(--_prose-blockquote-border-color);
+    padding-inline-start: var(
+      --_prose-blockquote-padding-inline-start
+    ); /* em(20, 20) */
+    quotes: '\201C' '\201D' '\2018' '\2019';
+    color: var(--_prose-blockquote-quote-color);
+    font-style: var(--_prose-blockquote-font-style);
+    font-weight: var(--_prose-blockquote-font-weight);
+
+    & p:first-of-type::before {
+      content: open-quote;
+    }
+
+    & p:last-of-type::after {
+      content: close-quote;
+    }
+  }
+
+  & picture {
+    display: block;
+    margin-top: var(--_prose-picture-margin-top);
+    margin-bottom: var(--_prose-picture-margin-top);
+
+    & > img {
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+  }
+
+  & video {
+    margin-top: var(--_prose-video-margin-top);
+    margin-bottom: var(--_prose-video-margin-bottom);
+  }
+
+  & kbd {
+    box-shadow:
+      0 0 0 1px rgb(var(--_prose-kbd-shadows) / 10%),
+      0 3px 0 rgb(var(--_prose-kbd-shadows) / 10%);
+    border-radius: var(--_prose-kbd-border-radius); /* 5/16 */
+    padding-inline-start: var(
+      --_prose-kbd-padding-inline-start
+    ); /* em(6, 16) */
+    padding-top: var(--_prose-kbd-padding-top); /* em(3, 16) */
+    padding-inline-end: var(--_prose-kbd-padding-inline-end); /* em(6, 16) */
+    padding-bottom: var(--_prose-kbd-padding-bottom); /* em(3, 16) */
+    color: var(--_prose-kbd-color);
+    font-weight: var(--_prose-kbd-font-weight);
+    font-size: var(--_prose-kbd-font-size); /* em(14, 16) */
+    font-family: inherit;
+  }
+
+  & code {
+    color: var(--_prose-code-color);
+    font-weight: var(--_prose-code-font-weight);
+    font-size: var(--_prose-code-font-size);
+
+    &::before {
+      content: '`';
+    }
+
+    &::after {
+      content: '`';
+    }
+  }
+
+  & a code {
+    color: inherit;
+  }
+
+  & h2 code {
+    font-size: var(--_prose-h2-code-font-size, 0.875em); /* em(21, 24) */
+  }
+
+  & h3 code {
+    font-size: var(--_prose-h3-code-font-size, 0.9em); /* em(18, 20) */
+  }
+
+  & pre code {
+    border-width: 0;
+    border-radius: 0;
+    background-color: transparent;
+    padding: 0;
+    color: inherit;
+    font-weight: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    font-family: inherit;
+
+    &::before {
+      content: none;
+    }
+
+    &::after {
+      content: none;
+    }
+  }
+
+  & :is(h1, h2, h3, h4, h5, h6, blockquote, thead th) code {
+    color: inherit;
+  }
+
+  & pre {
+    margin-top: var(--_prose-pre-margin-top);
+    margin-bottom: var(--_prose-pre-margin-bottom);
+    border-radius: var(--_prose-pre-border-radius);
+    background-color: var(--_prose-pre-bg-color);
+    padding-inline-start: var(--_prose-pre-padding-inline-start);
+    padding-top: var(--_prose-pre-padding-top);
+    padding-inline-end: var(--_prose-pre-padding-inline-end);
+    padding-bottom: var(--_prose-pre-padding-bottom);
+    overflow-x: auto;
+    color: var(--_prose-pre-color);
+    font-weight: var(--_prose-pre-font-weight);
+    font-size: var(--_prose-pre-font-size);
+    line-height: var(--_prose-pre-line-height);
+
+    & :is(code::before, code::after) {
+      content: none;
+    }
+  }
+
+  /**
+     * Deliberately only selecting direct descendants, because we only want to
+     * select the WYSIWYG tables written in the editor, not any nested custom 
+     * components/blocks.
+     */
+  & table {
+    margin-top: var(--_prose-table-margin-top);
+    margin-bottom: var(--_prose-table-margin-bottom);
+    border-color: inherit; /* reset */
+    border-collapse: collapse; /* reset */
+    width: 100%;
+    table-layout: auto;
+    font-size: var(--_prose-table-font-size);
+    line-height: var(--_prose-table-line-height);
+    text-align: start;
+    text-indent: 0; /* reset */
+
+    & thead {
+      border-width: 0; /* reset */
+      border-bottom-width: 1px;
+      border-bottom-style: solid; /* reset */
+      border-bottom-color: var(--_prose-color-th-border-color);
+
+      & th {
+        vertical-align: bottom;
+        padding-inline-end: var(--_prose-thead-th-padding-inline-end);
+        padding-bottom: var(--_prose-thead-th-padding-bottom);
+        padding-inline-start: var(--prose-thead-th-padding-inline-start);
+        color: var(--_prose-color-headings);
+        font-weight: var(--_prose-thead-th-font-weight);
+        text-align: inherit; /* bug, needs to inherit table text algin */
+
+        &:first-child {
+          padding-inline-start: var(
+            --prose-thead-th-first-child-padding-inline-start
+          );
+        }
+
+        &:last-child {
+          padding-inline-end: var(
+            --prose-thead-th-last-child-padding-inline-end
+          );
+        }
+      }
+    }
+
+    & tbody tr {
+      border-width: 0; /* reset */
+      border-bottom-width: 1px;
+      border-style: solid; /* reset */
+      border-bottom-color: var(--_prose-color-td-border-color);
+
+      &:last-child {
+        border-bottom-width: 0;
+      }
+    }
+
+    & tbody td {
+      vertical-align: baseline;
+    }
+
+    & tfoot {
+      border-top-width: 1px;
+      border-top-color: var(--_prose-color-th-border-color);
+
+      & td {
+        vertical-align: top;
+      }
+    }
+
+    & tbody td,
+    & tfoot td {
+      padding-top: var(--_prose-td-padding-top);
+      padding-bottom: var(--_prose-td-padding-bottom);
+      padding-inline-start: var(--_prose-td-padding-inline-start);
+      padding-inline-end: var(--_prose-td-padding-inline-end);
+    }
+
+    & tbody td:first-child,
+    & tfoot td:first-child {
+      padding-inline-start: var(--_prose-td-first-child-padding-inline-start);
+    }
+
+    & tbody td:last-child,
+    & tfoot td:last-child {
+      padding-inline-end: var(--_prose-td-last-child-padding-inline-end);
+    }
+  }
+
+  & figure {
+    margin-top: var(--_prose-figure-margin-top);
+    margin-inline: 0; /* override */
+    margin-bottom: var(--_prose-figure-margin-bottom);
+    color: var(--_prose-figcaption-color);
+  }
+
+  & figcaption {
+    margin-top: var(--_prose-figcaption-margin-top);
+    color: var(--_prose-figcaption-color);
+    font-size: var(--_prose-figcaption-font-size);
+    line-height: var(--_prose-figcaption-line-height);
+  }
+
+  & > :first-child {
+    margin-top: 0;
+  }
+
+  & > :last-child {
+    margin-bottom: 0;
+  }
+
+  & iframe {
+    display: block; /* reset */
+    vertical-align: middle; /* reset */
+    margin-top: var(--_prose-iframe-margin-top);
+    margin-bottom: var(--_prose-iframe-margin-bottom);
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* stylelint-enable no-duplicate-selectors */
+
+/* target youtube (+ youtube-nocookie) videos */
+.prose iframe[src^='https://www.youtube'] {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+}
