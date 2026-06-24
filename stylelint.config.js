@@ -56,6 +56,17 @@ const stylelintConfig = {
         ignorePseudoClasses: ["global"],
       },
     ],
+
+    /**
+     * Permit the `@mixin` / `@apply` at-rules consumed by
+     * `@csstools/postcss-mixins` (enabled via postcss-preset-env).
+     */
+    "at-rule-no-unknown": [
+      true,
+      {
+        ignoreAtRules: ["mixin", "apply"],
+      },
+    ],
   },
 };
 

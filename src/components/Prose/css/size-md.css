@@ -1,0 +1,195 @@
+.prose {
+  /* 16px font size */
+  @container style(--prose-size: base) {
+    --prose-font-size: 1rem; /* rem(16) */
+    --prose-line-height: 1.75; /* round(28 / 16) */
+    /* `p` */
+    --prose-p-margin-top: 1.25em; /* em(20, 16) */
+    --prose-p-margin-bottom: 1.25em; /* em(20, 16) */
+
+    /* `[class~="lead"]` */
+    --prose-lead-font-size: 1.25em; /* em(20, 16) */
+    --prose-lead-line-height: 1.6; /* round(32 / 20) */
+    --prose-lead-margin-top: 1.2em; /* em(24, 20) */
+    --prose-lead-margin-bottom: 1.2em; /* em(24, 20) */
+
+    /* `blockquote` */
+    --prose-blockquote-margin-top: 1.6em; /* em(32, 20) */
+    --prose-blockquote-margin-bottom: 1.6em; /* em(32, 20) */
+    --prose-blockquote-padding-inline-start: 1em; /* em(20, 20) */
+
+    /* `h1` */
+    --prose-h1-font-size: 2.25em; /* em(36, 16) */
+    --prose-h1-margin-top: 0;
+    --prose-h1-margin-bottom: 0.8888888889em; /* em(32, 36) */
+    --prose-h1-line-height: 1.1111111111; /* round(40 / 36) */
+
+    /* `h2` */
+    --prose-h2-font-size: 1.5em; /* em(24, 16) */
+    --prose-h2-margin-top: 2em; /* em(48, 24) */
+    --prose-h2-margin-bottom: 1em; /* em(24, 24) */
+    --prose-h2-line-height: 1.3333333333; /* round(32 / 24) */
+
+    /* `h3` */
+    --prose-h3-font-size: 1.25em; /* em(20, 16) */
+    --prose-h3-margin-top: 1.6em; /* em(32, 20) */
+    --prose-h3-margin-bottom: 0.6em; /* em(12, 20) */
+    --prose-h3-line-height: 1.6; /* round(32 / 20) */
+
+    /* `h4` */
+    --prose-h4-marginTop: 1.5em; /* em(24, 16) */
+    --prose-h4-marginBottom: 0.5em; /* em(8, 16) */
+    --prose-h4-lineHeight: 1.5; /* round(24 / 16) */
+
+    /* `img` */
+    --prose-img-margin-top: 2em; /* em(32, 16) */
+    --prose-img-margin-bottom: 2em; /* em(32, 16) */
+
+    /* `picture` */
+    --prose-picture-margin-top: 2em; /* em(32, 16) */
+    --prose-picture-margin-bottom: 2em; /* em(32, 16) */
+
+    /* `picture > img` */
+    /* marginTop: 0; */
+    /* marginBottom: 0; */
+
+    /* `video` */
+    --prose-video-margin-top: 2em; /* em(32, 16) */
+    --prose-video-margin-bottom: 2em; /* em(32, 16) */
+
+    /* `kbd` */
+    --prose-kbd-font-size: 0.875em; /* em(14, 16) */
+    --prose-kbd-border-radius: 0.3125rem; /* rem(5) */
+    --prose-kbd-padding-top: 0.1875em; /* em(3, 16) */
+    --prose-kbd-padding-inline-end: 0.375em; /* em(6, 16) */
+    --prose-kbd-padding-bottom: 0.1875em; /* em(3, 16) */
+    --prose-kbd-padding-inline-start: 0.375em; /* em(6, 16) */
+
+    /* `code` */
+    --prose-code-font-size: 0.875em; /* em(14, 16) */
+
+    /* `h2 code` */
+    --prose-h2-code-font-size: 0.875em; /* em(21, 24) */
+
+    /* `h3 code` */
+    --prose-h3-code-font-size: 0.9em; /* em(18, 20) */
+
+    /* `pre` */
+    --prose-pre-font-size: 0.875em; /* em(14, 16) */
+    --prose-pre-line-height: 1.7142857143; /* round(24 / 14) */
+    --prose-pre-margin-top: 1.7142857143em; /* em(24, 14) */
+    --prose-pre-margin-bottom: 1.7142857143em; /* em(24, 14) */
+    --prose-pre-border-tadius: 0.375rem; /* rem(6) */
+    --prose-pre-padding-top: 0.8571428571em; /* em(12, 14) */
+    --prose-pre-padding-inline-end: 1.1428571429em; /* em(16, 14) */
+    --prose-pre-padding-bottom: 0.8571428571em; /* em(12, 14) */
+    --prose-pre-padding-inline-start: 1.1428571429em; /* em(16, 14) */
+
+    /* `ol` */
+    --prose-ol-margin-top: 1.25em; /* em(20, 16) */
+    --prose-ol-margin-bottom: 1.25em; /* em(20, 16) */
+    --prose-ol-padding-inline-start: 1.625em; /* em(26, 16) */
+
+    /* `ul` */
+    --prose-ul-margin-top: 1.25em; /* em(20, 16) */
+    --prose-ul-margin-bottom: 1.25em; /* em(20, 16) */
+    --prose-ul-padding-inline-start: 1.625em; /* em(26, 16) */
+
+    /* `li` */
+    --prose-li-margin-top: 0.5em; /* em(8, 16) */
+    --prose-li-margin-bottom: 0.5em; /* em(8, 16) */
+
+    /* `ol > li` */
+    --prose-ol-li-padding-inline-start: 0.375em; /* em(6, 16) */
+
+    /* `ul > li` */
+    --prose-ul-li-padding-inline-start: 0.375em; /* em(6, 16) */
+
+    /* `> ul > li p` */
+    --prose-ul-li-p-margin-top: 0.75em; /* em(12, 16) */
+    --prose-ul-li-p-margin-bottom: 0.75em; /* em(12, 16) */
+
+    /* `> ul > li > p:first-child` */
+    --prose-ul-li-p-first-child-margin-top: 1.25em; /* em(20, 16) */
+
+    /* `> ul > li > p:last-child` */
+    --prose-ul-li-p-last-child-margin-bottom: 1.25em; /* em(20, 16) */
+
+    /* `> ol > li > p:first-child` */
+    --prose-ol-li-p-first-child-margin-top: 1.25em; /* em(20, 16) */
+
+    /* `> ol > li > p:last-child` */
+    --prose-ol-li-p-last-child-margin-bottom: 1.25em; /* em(20, 16) */
+
+    /* `ul ul, ul ol, ol ul, ol ol` */
+    --prose-ul-ul-margin-top: 0.75em; /* em(12, 16) */
+    --prose-ul-ul-margin-bottom: 0.75em; /* em(12, 16) */
+
+    /* `dl` */
+    --prose-dl-margin-top: 1.25em; /* em(20, 16) */
+    --prose-dl-margin-bottom: 1.25em; /* em(20, 16) */
+
+    /* `dt` */
+    --prose-dt-margin-top: 1.25em; /* em(20, 16) */
+
+    /* `dd` */
+    --prose-dd-margin-top: 0.5em; /* em(8, 16) */
+    --prose-dd-padding-inline-start: 1.625em; /* em(26, 16) */
+
+    /* `hr` */
+    --prose-hr-margin-top: 3em; /* em(48, 16) */
+    --prose-hr-margin-bottom: 3em; /* em(48, 16) */
+
+    /* `hr + *` */
+    /* marginTop: 0; */
+
+    /* `h2 + *` */
+    /* marginTop: 0; */
+
+    /* `h3 + *` */
+    /* marginTop: 0; */
+
+    /* `h4 + *` */
+    /* marginTop: 0; */
+
+    /* `table` */
+    --prose-table-font-size: 0.875em; /* em(14, 16) */
+    --prose-table-line-height: 1.7142857143; /* round(24 / 14) */
+
+    /* `thead th` */
+    --prose-thead-th-padding-inline-end: 0.5714285714em; /* em(8, 14) */
+    --prose-thead-th-padding-bottom: 0.5714285714em; /* em(8, 14) */
+    --prose-thead-th-padding-inline-start: 0.5714285714em; /* em(8, 14) */
+
+    /* `thead th:first-child` */
+    --prose-thead-th-first-child-padding-inline-start: 0;
+
+    /* `thead th:last-child` */
+    --prose-thead-th-last-child-padding-inline-end: 0;
+
+    /* `tbody td, tfoot td` */
+    --prose-td-padding-top: 0.5714285714em; /* em(8, 14) */
+    --prose-td-padding-inline-end: 0.5714285714em; /* em(8, 14) */
+    --prose-td-padding-bottom: 0.5714285714em; /* em(8, 14) */
+    --prose-td-padding-inline-start: 0.5714285714em; /* em(8, 14) */
+
+    /* 'tbody td:first-child, tfoot td:first-child' */
+    --prose-td-first-child-padding-inline-start: 0;
+
+    /* `tbody td:last-child, tfoot td:last-child` */
+    --prose-td-last-child-padding-inline-end: 0;
+
+    /* `figure` */
+    --prose-figure-margin-top: 2em; /* em(32, 16) */
+    --prose-figure-margin-bottom: 2em; /* em(32, 16) */
+
+    /* `figure > *` */
+    /* marginTop: 0; */
+    /* marginBottom: 0; */
+
+    /* `figcaption` */
+    --prose-figcaption-font-size: 0.875em; /* em(14, 16) */
+    --prose-figcaption-line-height: 1.4285714286; /* round(20 / 14) */
+    --prose-figcaption-margin-top: 0.8571428571em; /* em(12, 14) */
+  }
+}

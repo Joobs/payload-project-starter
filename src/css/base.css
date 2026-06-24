@@ -1,5 +1,6 @@
 /** 
- * These are opinionated base styles for the project
+ * These are opinionated base styles for the project.
+ * Keep this file minimal, it should be treated a bit like a `normalize.css`.
  */
 
 /**
@@ -12,59 +13,52 @@ html {
   font-size: 100%; /* 2 */
 }
 
-/** 
-   * 1. Make sure body is at least 100% high, if this causes issues, you can remove it
-   */
 body {
-  background-color: var(--color-june-red);
-  min-height: 100svh; /* 1 */
-  color: var(--color-dark);
+  background-color: var(--color-bg-light, #ffffff);
+  color: var(--color-text-dark, #000000);
   line-height: 1.5;
-  font-family: var(--font-family-primary);
-  -webkit-font-smoothing: antialiased; /* 2 */
+  font-family: var(--font-family-text);
+  -webkit-font-smoothing: antialiased;
 }
 
 /** 
-   * 1. Stop orphans/widows
-   */
+ * 1. `pretty` or `balance` text wrapping for headings.
+ * 2. Avoid text overflows.
+ */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance; /* 1 */
+  overflow-wrap: break-word; /* 2 */
+}
+
+/** 
+ * 1. Stop orphans/widows
+ */
 p {
   text-wrap: pretty; /* 1 */
 }
 
 /* Any raw links get an underline and color */
 a:not([class]) {
-  color: inherit;
+  color: currentColor;
   text-decoration: underline;
+  text-decoration-skip-ink: auto;
 }
 
 /**
-   * Allow smooth scrolling inside the page or other containers with some top padding
-   * but only for users who want it.
-   *
-   * 1. add some magic number space above scroll items
-   */
-@media (prefers-reduced-motion: no-preference) {
-  :has(:target) {
-    scroll-behavior: smooth;
-    scroll-padding-block-start: calc(var(--navbar-height) + 5ex); /* 1 */
-  }
-}
+ * Allow smooth scrolling inside the page or other containers with some top padding
+ * but only for users who want it.
+ *
+ * 1. add some magic number space above scroll items
+ */
+:target {
+  scroll-margin-block-start: 5ex; /* 1 */
 
-/** 
-   * The :not(:focus):not(:active) part of the selector indicates that the element is 
-   * visually hidden only when it is not focused or activated. It ensures that, if this 
-   * utility class is used on an interactive element, the element becomes visible when 
-   * it receives keyboard focus, because interactive elements should always be visible 
-   * when the user interacts with them.
-   */
-.visually-hidden:not(:focus):not(:active) {
-  position: absolute;
-  clip-path: inset(50%);
-  margin: -1px;
-  border-width: 0;
-  padding: 0;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  white-space: nowrap;
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
 }

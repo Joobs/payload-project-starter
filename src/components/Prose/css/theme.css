@@ -1,0 +1,41 @@
+.prose[data-theme="light"] {
+  --prose-color-body: #374151;
+  --prose-color-headings: #111827;
+  --prose-lead-color: #4b5563;
+  --prose-color-counter: #6b7280;
+  --prose-color-bullets: #d1d5db;
+  --prose-link-color: #111827;
+  --prose-bold-color: #111827;
+  --prose-figcaption-color: #6b7280;
+  --prose-hr-color: #e5e7eb;
+  --prose-kbd-color: #111827;
+  --prose-kbd-shadows: 17 24 39;
+  --prose-code-color: #111827;
+  --prose-blockquote-quote-color: #111827;
+  --prose-blockquote-border-color: #e5e7eb;
+  --prose-color-pre-code: #e5e7eb;
+  --prose-pre-bg-color: #1f2937;
+  --prose-color-th-border-color: #d1d5db;
+  --prose-color-td-border-color: #e5e7eb;
+}
+
+.prose[data-theme="dark"] {
+  --prose-color-body: #d1d5db;
+  --prose-color-headings: #fff;
+  --prose-lead-color: #9ca3af;
+  --prose-color-counter: #9ca3af;
+  --prose-color-bullets: #4b5563;
+  --prose-link-color: #fff;
+  --prose-bold-color: #fff;
+  --prose-figcaption-color: #9ca3af;
+  --prose-hr-color: #374151;
+  --prose-kbd-color: #fff;
+  --prose-kbd-shadows: 255 255 255;
+  --prose-code-color: #fff;
+  --prose-blockquote-quote-color: #f3f4f6;
+  --prose-blockquote-border-color: #374151;
+  --prose-color-pre-code: #d1d5db;
+  --prose-pre-bg-color: rgb(0 0 0 / 50%);
+  --prose-color-th-border-color: #4b5563;
+  --prose-color-td-border-color: #374151;
+}

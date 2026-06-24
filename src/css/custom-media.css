@@ -1,5 +1,22 @@
-@custom-media --viewport-sm (width >= 640px);
-@custom-media --viewport-md (width >= 768px);
-@custom-media --viewport-lg (width >= 1024px);
-@custom-media --viewport-xl (width >= 1280px);
-@custom-media --viewport-2xl (width >= 1536px);
+/* Copy Breakpoints to JS constants */
+/* This file is loaded globally via PostCSS, no need to import it in any component */
+
+/* Min-Width Breakpoints (preferred use) */
+@custom-media --sm-n-above (width >= 640px);
+@custom-media --md-n-above (width >= 768px);
+@custom-media --lg-n-above (width >= 1024px);
+@custom-media --xl-n-above (width >= 1280px);
+@custom-media --2xl-n-above (width >= 1536px);
+@custom-media --nav-n-above (width >= 768px);
+
+/* Max-Width Breakpoints, only use when absolutely necessary */
+@custom-media --sm-n-below (width < 640px);
+@custom-media --md-n-below (width < 768px);
+@custom-media --lg-n-below (width < 1024px);
+@custom-media --xl-n-below (width < 1280px);
+@custom-media --2xl-n-below (width < 1536px);
+@custom-media --nav-n-below (width < 768px);
+
+/* Other examples */
+/* @custom-media --md-only (640px <= width < 1024px); */
+/* @custom-media --bph-hero-n-above (height >= 800px); */

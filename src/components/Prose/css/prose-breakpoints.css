@@ -1,0 +1,131 @@
+.prose-wrap {
+  &[data-size~="sm"] {
+    --prose-size: sm;
+  }
+
+  &[data-size~="base"] {
+    --prose-size: base;
+  }
+
+  &[data-size~="lg"] {
+    --prose-size: lg;
+  }
+
+  &[data-size~="xl"] {
+    --prose-size: xl;
+  }
+
+  &[data-size~="2xl"] {
+    --prose-size: 2xl;
+  }
+
+  @media (--sm-n-above) {
+    &[data-size~="sm\:sm"] {
+      --prose-size: sm;
+    }
+
+    &[data-size~="sm\:base"] {
+      --prose-size: base;
+    }
+
+    &[data-size~="sm\:lg"] {
+      --prose-size: lg;
+    }
+
+    &[data-size~="sm\:xl"] {
+      --prose-size: xl;
+    }
+
+    &[data-size~="sm\:2xl"] {
+      --prose-size: 2xl;
+    }
+  }
+
+  @media (--md-n-above) {
+    &[data-size~="md\:sm"] {
+      --prose-size: sm;
+    }
+
+    &[data-size~="md\:base"] {
+      --prose-size: base;
+    }
+
+    &[data-size~="md\:lg"] {
+      --prose-size: lg;
+    }
+
+    &[data-size~="md\:xl"] {
+      --prose-size: xl;
+    }
+
+    &[data-size~="md\:2xl"] {
+      --prose-size: 2xl;
+    }
+  }
+
+  @media (--lg-n-above) {
+    &[data-size~="lg\:sm"] {
+      --prose-size: sm;
+    }
+
+    &[data-size~="lg\:base"] {
+      --prose-size: base;
+    }
+
+    &[data-size~="lg\:lg"] {
+      --prose-size: lg;
+    }
+
+    &[data-size~="lg\:xl"] {
+      --prose-size: xl;
+    }
+
+    &[data-size~="lg\:2xl"] {
+      --prose-size: 2xl;
+    }
+  }
+
+  @media (--xl-n-above) {
+    &[data-size~="xl\:sm"] {
+      --prose-size: sm;
+    }
+
+    &[data-size~="xl\:base"] {
+      --prose-size: base;
+    }
+
+    &[data-size~="xl\:lg"] {
+      --prose-size: lg;
+    }
+
+    &[data-size~="xl\:xl"] {
+      --prose-size: xl;
+    }
+
+    &[data-size~="xl\:2xl"] {
+      --prose-size: 2xl;
+    }
+  }
+
+  @media (--2xl-n-above) {
+    &[data-size~="2xl\:sm"] {
+      --prose-size: sm;
+    }
+
+    &[data-size~="2xl\:base"] {
+      --prose-size: base;
+    }
+
+    &[data-size~="2xl\:lg"] {
+      --prose-size: lg;
+    }
+
+    &[data-size~="2xl\:xl"] {
+      --prose-size: xl;
+    }
+
+    &[data-size~="2xl\:2xl"] {
+      --prose-size: 2xl;
+    }
+  }
+}

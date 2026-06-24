@@ -1,10 +1,10 @@
-import postcssGlobalData from '@csstools/postcss-global-data'
-import postcssPresetEnv from 'postcss-preset-env'
+import postcssGlobalData from "@csstools/postcss-global-data";
+import postcssPresetEnv from "postcss-preset-env";
 
 const postcssConfig = {
   plugins: [
     postcssGlobalData({
-      files: ['./src/css/custom-media.css'],
+      files: ["./src/css/custom-media.css", "./src/css/mixins.css"],
     }),
     postcssPresetEnv({
       stage: 3,
@@ -16,12 +16,14 @@ const postcssConfig = {
          *
          * https://preset-env.cssdb.org/features/#nesting-rules
          */
-        'nesting-rules': true,
+        "nesting-rules": true,
         // Stage 2 feature — not included when stage is 3 unless enabled explicitly.
-        'custom-media-queries': true,
+        "custom-media-queries": true,
+        // Experimental (stage 0) feature — must be enabled explicitly.
+        mixins: true,
       },
     }),
   ],
-}
+};
 
-export default postcssConfig
+export default postcssConfig;

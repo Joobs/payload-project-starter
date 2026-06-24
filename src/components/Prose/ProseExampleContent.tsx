@@ -1,5 +1,3 @@
-/* eslint-disable react/no-unescaped-entities -- static demo prose content */
-
 export const ProseExampleContent = () => (
   <>
     <p className="lead">
@@ -9,10 +7,10 @@ export const ProseExampleContent = () => (
     </p>
     <p>
       Nullam consectetur rutrum nunc, sit amet congue lorem gravida eget. Lets
-      add some <i>italic</i>, <em>emphasised</em>, <b>bold</b> and{' '}
+      add some <i>italic</i>, <em>emphasised</em>, <b>bold</b> and{" "}
       <strong>strong</strong> text. Pellentesque habitant morbi tristique
       senectus et netus et malesuada fames ac turpis egestas. Sed sit amet
-      turpis nec lectus vehicula iaculis. We can also add some{' '}
+      turpis nec lectus vehicula iaculis. We can also add some{" "}
       <code>inline</code> code too.
     </p>
     <p>
@@ -76,7 +74,7 @@ export const ProseExampleContent = () => (
       </code>
     </pre>
     <p>
-      If you would like your own lorem ipsum text,{' '}
+      If you would like your own lorem ipsum text,{" "}
       <a href="https://www.lipsum.com/">generate some text</a>.
     </p>
     <hr />
@@ -209,10 +207,10 @@ export const ProseExampleContent = () => (
     </p>
     <h2>Code should look okay by default.</h2>
     <p>
-      I think most people are going to use{' '}
-      <a href="https://highlightjs.org/">highlight.js</a> or{' '}
+      I think most people are going to use{" "}
+      <a href="https://highlightjs.org/">highlight.js</a> or{" "}
       <a href="https://prismjs.com/">Prism</a> or something if they want to
-      style their code blocks but it wouldn't hurt to make them look{' '}
+      style their code blocks but it wouldn't hurt to make them look{" "}
       <em>okay</em> out of the box, even with no syntax highlighting.
     </p>
     <p>
@@ -281,8 +279,8 @@ export const ProseExampleContent = () => (
       </li>
     </ol>
     <p>
-      The most annoying thing about lists in Markdown is that{' '}
-      <code>&lt;li&gt;</code> elements aren't given a child{' '}
+      The most annoying thing about lists in Markdown is that{" "}
+      <code>&lt;li&gt;</code> elements aren't given a child{" "}
       <code>&lt;p&gt;</code> tag unless there are multiple paragraphs in the
       list item. That means I have to worry about styling that annoying
       situation too.
@@ -327,7 +325,7 @@ export const ProseExampleContent = () => (
     <p>And finally a sentence to close off this section.</p>
     <h2>There are other elements we need to style</h2>
     <p>
-      I almost forgot to mention links, like{' '}
+      I almost forgot to mention links, like{" "}
       <a href="https://tailwindcss.com">
         this link to the Tailwind CSS website
       </a>
@@ -373,7 +371,7 @@ export const ProseExampleContent = () => (
     </table>
     <p>
       We also need to make sure inline code looks good, like if I wanted to talk
-      about <code>&lt;span&gt;</code> elements or tell you the good news about{' '}
+      about <code>&lt;span&gt;</code> elements or tell you the good news about{" "}
       <code>@tailwindcss/typography</code>.
     </p>
     <h3>
@@ -381,16 +379,16 @@ export const ProseExampleContent = () => (
     </h3>
     <p>
       Even though it's probably a bad idea, and historically I've had a hard
-      time making it look good. This{' '}
+      time making it look good. This{" "}
       <em>"wrap the code blocks in backticks"</em> trick works pretty well
       though really.
     </p>
     <p>
       Another thing I've done in the past is put a <code>code</code> tag inside
-      of a link, like if I wanted to tell you about the{' '}
+      of a link, like if I wanted to tell you about the{" "}
       <a href="https://github.com/tailwindcss/docs">
         <code>tailwindcss/docs</code>
-      </a>{' '}
+      </a>{" "}
       repository. I don't love that there is an underline below the backticks
       but it is absolutely not worth the madness it would require to avoid it.
     </p>
@@ -406,7 +404,7 @@ export const ProseExampleContent = () => (
     <p>
       We don't style them at all out of the box because <code>h4</code> elements
       are already so small that they are the same size as the body copy. What
-      are we supposed to do with an <code>h5</code>, make it <em>smaller</em>{' '}
+      are we supposed to do with an <code>h5</code>, make it <em>smaller</em>{" "}
       than the body copy? No thanks.
     </p>
     <h3>We still need to think about stacked headings though.</h3>
@@ -440,4 +438,4 @@ export const ProseExampleContent = () => (
       sentence can't hurt.
     </p>
   </>
-)
+);
