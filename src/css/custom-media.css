@@ -15,7 +15,7 @@
 @custom-media --lg-n-below (width < 1024px);
 @custom-media --xl-n-below (width < 1280px);
 @custom-media --2xl-n-below (width < 1536px);
-@custom-media --nav-n-below (width < 768px);
+@custom-media --nav-n-below (width <768px);
 
 /* Other examples */
 /* @custom-media --md-only (640px <= width < 1024px); */

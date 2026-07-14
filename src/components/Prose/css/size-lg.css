@@ -3,6 +3,7 @@
   @container style(--prose-size: lg) {
     --prose-font-size: 1.125rem; /* rem(18) */
     --prose-line-height: 1.7777777778; /* round(32 / 18) */
+
     /* `p` */
     --prose-p-margin-top: 1.3333333333em; /* em(24, 18) */
     --prose-p-margin-bottom: 1.3333333333em; /* em(24, 18) */

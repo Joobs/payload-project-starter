@@ -3,13 +3,13 @@
  * https://github.com/tailwindlabs/tailwindcss-typography 
  */
 
-@import "./css/width.css";
-@import "./css/theme.css";
-@import "./css/size-sm.css";
-@import "./css/size-md.css";
-@import "./css/size-lg.css";
-@import "./css/size-xl.css";
-@import "./css/size-2xl.css";
-@import "./css/prose-variables.css";
-@import "./css/prose-breakpoints.css";
-@import "./css/prose.css";
+@import url("./css/width.css");
+@import url("./css/theme.css");
+@import url("./css/size-sm.css");
+@import url("./css/size-md.css");
+@import url("./css/size-lg.css");
+@import url("./css/size-xl.css");
+@import url("./css/size-2xl.css");
+@import url("./css/prose-variables.css");
+@import url("./css/prose-breakpoints.css");
+@import url("./css/prose.css");

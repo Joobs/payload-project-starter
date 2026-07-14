@@ -293,8 +293,8 @@
 
   & kbd {
     box-shadow:
-      0 0 0 1px rgb(var(--_prose-kbd-shadows) / 10%),
-      0 3px 0 rgb(var(--_prose-kbd-shadows) / 10%);
+      0 0 0 1px rgb(var(--_prose-kbd-shadows) / 0.1),
+      0 3px 0 rgb(var(--_prose-kbd-shadows) / 0.1);
     border-radius: var(--_prose-kbd-border-radius); /* 5/16 */
     padding-inline-start: var(
       --_prose-kbd-padding-inline-start

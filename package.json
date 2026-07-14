@@ -3,8 +3,12 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": "^24.18.0"
+    "node": "24.14.1"
   },
+  "//engines-comments": [
+    "'node': Check highest supported Node version on DigitalOcean App Platform.",
+    "https://docs.digitalocean.com/products/app-platform/reference/buildpacks/nodejs/#current-buildpack-version-and-supported-runtimes"
+  ],
   "imports": {
     "#/*": "./src/*",
     "#*": [
@@ -38,7 +42,6 @@
     "@tanstack/react-start": "^1.168.27",
     "@tanstack/router-plugin": "^1.132.0",
     "classnames": "^2.5.1",
-    "lucide-react": "^0.545.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
@@ -73,17 +76,16 @@
     "prettier-plugin-css-order": "^2.2.0",
     "storybook": "^10.4.6",
     "stylelint": "^17.13.0",
-    "stylelint-config-recommended": "^18.0.0",
+    "stylelint-config-standard": "^40.0.0",
     "stylelint-use-nesting": "^6.0.2",
     "typescript": "^6.0.2",
     "vite": "^8.0.0",
     "vitest": "^4.1.5"
   },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild",
-      "lightningcss"
-    ]
+  "dependenciesMeta": {
+    "sharp": {
+      "built": true
+    }
   },
-  "packageManager": "yarn@1.22.22+sha256.c17d3797fb9a9115bf375e31bfd30058cac6bc9c3b8807a3d8cb2094794b51ca"
+  "packageManager": "yarn@4.17.1"
 }

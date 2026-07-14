@@ -8,6 +8,14 @@ All CSS breakpoints should be in the custom-media file, we should always use the
 
 If we need to use a breakpoint in Javascript, or as a media property for a HTML tag like a picture element, we should use constants set in custom-media.js.
 
+Yarn disabled post install scripts by default, you will need to allowlist these by adding them to `dependenciesMeta` in `package.json`.
+
+To see which packages use post install scripts, you can run this command:
+
+```
+npx can-i-ignore-scripts
+```
+
 Welcome to your new TanStack Start app!
 
 # Getting Started

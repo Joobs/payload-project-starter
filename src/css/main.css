@@ -1,6 +1,6 @@
-@import "./constants.css";
-@import "./vendor/preflight.css";
-@import "./base.css";
+@import url("./constants.css");
+@import url("./vendor/preflight.css");
+@import url("./base.css");
 
 /* Basic print styles */
 /* TODO */

@@ -21,21 +21,21 @@
 
 .prose[data-theme="dark"] {
   --prose-color-body: #d1d5db;
-  --prose-color-headings: #fff;
+  --prose-color-headings: #ffffff;
   --prose-lead-color: #9ca3af;
   --prose-color-counter: #9ca3af;
   --prose-color-bullets: #4b5563;
-  --prose-link-color: #fff;
-  --prose-bold-color: #fff;
+  --prose-link-color: #ffffff;
+  --prose-bold-color: #ffffff;
   --prose-figcaption-color: #9ca3af;
   --prose-hr-color: #374151;
-  --prose-kbd-color: #fff;
+  --prose-kbd-color: #ffffff;
   --prose-kbd-shadows: 255 255 255;
-  --prose-code-color: #fff;
+  --prose-code-color: #ffffff;
   --prose-blockquote-quote-color: #f3f4f6;
   --prose-blockquote-border-color: #374151;
   --prose-color-pre-code: #d1d5db;
-  --prose-pre-bg-color: rgb(0 0 0 / 50%);
+  --prose-pre-bg-color: rgb(0 0 0 / 0.5);
   --prose-color-th-border-color: #4b5563;
   --prose-color-td-border-color: #374151;
 }

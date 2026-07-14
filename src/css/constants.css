@@ -110,6 +110,22 @@
   --container-max-width: 1280px;
   --container-padding: 4%;
 
+  /* --gap: clamp(1rem, 6vw, 3rem); */
+  --container-grid-full: minmax(var(--container-padding), 1fr);
+  --container-grid-content: min(
+    100% - (var(--container-padding) * 2),
+    var(--container-max-width)
+  );
+  --container-grid-popout: minmax(0, 2rem);
+  --container-grid-feature: minmax(0, 5rem);
+
+  --container-grid-columns: [full-start] var(--container-grid-full)
+    [feature-start] var(--container-grid-feature) [popout-start]
+    var(--container-grid-popout) [content-start] var(--container-grid-content)
+    [content-end] var(--container-grid-popout) [popout-end]
+    var(--container-grid-feature) [feature-end] var(--container-grid-full)
+    [full-end];
+
   /* @media (--sm-n-above) {
     // Responsive container padding
   } */
@@ -175,6 +191,7 @@
   /**
    * SHADOWS
    */
+
   /* Shadows */
   --shadow-2xs: 0 1px rgb(0 0 0 / 0.05);
   --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
@@ -185,13 +202,13 @@
   --shadow-xl:
     0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
   --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
-  --shadow-none: 0 0 #0000;
+  --shadow-none: 0 0 #000000;
 
   /* Inset shadows */
   --inset-shadow-2xs: inset 0 1px rgb(0 0 0 / 0.05);
   --inset-shadow-xs: inset 0 1px 1px rgb(0 0 0 / 0.05);
   --inset-shadow-sm: inset 0 2px 4px rgb(0 0 0 / 0.05);
-  --inset-shadow-none: inset 0 0 #0000;
+  --inset-shadow-none: inset 0 0 #000000;
 
   /**
    * FOCUS RINGS

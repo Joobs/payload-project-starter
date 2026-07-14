@@ -3,6 +3,7 @@
   @container style(--prose-size: base) {
     --prose-font-size: 1rem; /* rem(16) */
     --prose-line-height: 1.75; /* round(28 / 16) */
+
     /* `p` */
     --prose-p-margin-top: 1.25em; /* em(20, 16) */
     --prose-p-margin-bottom: 1.25em; /* em(20, 16) */
@@ -37,9 +38,9 @@
     --prose-h3-line-height: 1.6; /* round(32 / 20) */
 
     /* `h4` */
-    --prose-h4-marginTop: 1.5em; /* em(24, 16) */
-    --prose-h4-marginBottom: 0.5em; /* em(8, 16) */
-    --prose-h4-lineHeight: 1.5; /* round(24 / 16) */
+    --prose-h4-margin-top: 1.5em; /* em(24, 16) */
+    --prose-h4-margin-bottom: 0.5em; /* em(8, 16) */
+    --prose-h4-line-height: 1.5; /* round(24 / 16) */
 
     /* `img` */
     --prose-img-margin-top: 2em; /* em(32, 16) */
